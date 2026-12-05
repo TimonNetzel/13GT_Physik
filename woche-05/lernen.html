@@ -91,6 +91,8 @@ button{touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-se
 .task{background:#eaf3f7;border-left:5px solid var(--blue);border-radius:10px;padding:10px 12px;margin:10px 0}
 .merke{background:#fff8e1;border-left:5px solid var(--gold);border-radius:10px;padding:10px 12px;margin:10px 0}
 .merke b:first-child{color:#7a5a00}
+.mkkopf{margin:14px 0 4px;font-size:16px;color:var(--ink)}
+.mkop{margin:12px 0 2px;font-size:14px;color:#7a5a00}
 .review{background:var(--okbg);color:var(--ok);border-radius:10px;padding:8px 12px;margin-bottom:10px;font-weight:700;font-size:15px}
 .story{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}
 .ava{flex:0 0 54px;height:54px;border-radius:50%;background:#ffe2d6;display:grid;place-items:center;font-size:30px}
@@ -526,6 +528,45 @@ body.sachlich{--acc:#17607a;--acc-d:#0f4557;--nav:#24324a;--boss:#3d4b5f;--bossb
 .beamer .ikc{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0}.beamer .ikn{display:inline-flex;align-items:center;gap:6px;font-size:22px}.beamer .ikn b{min-width:1.6em;text-align:center}
 .beamer .ikbar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:rgba(255,255,255,.12)}.beamer .ikbar i.g{background:#2f9e5f}.beamer .ikbar i.y{background:#f2b705}.beamer .ikbar i.r{background:#d64545}
 .sachlich .rolc{border-color:#3d4b5f;background:#f0f3f7}
+/* Ruhiger Aufgabenkopf: Auftrag zuerst, Hinweise als kleine Zeile, Hilfen als Chips (Gegebene Werte, Wortspeicher) */
+#stepBox .card .kicker{color:var(--muted);font-size:12px}
+#stepBox .card h3{font-size:21px}
+.card p.auftrag{font-size:18px;line-height:1.55;color:var(--ink);margin:0 0 12px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 12px}
+.meta .blatttag,.meta .dwtag{margin:0}
+.meta .dwtag{background:#f4f6f9;border-color:var(--line);color:var(--muted);font-weight:700}
+.meta .rolz{display:inline-flex;width:auto;margin:0;min-height:32px;padding:3px 10px;font-size:13px;background:#f4f6f9;border:1.5px solid var(--line);color:var(--muted);gap:0 4px}
+.meta .rolz small{margin-left:6px}
+.hilfen{margin:14px 0 18px}
+.hchips{display:flex;flex-wrap:wrap;gap:8px}
+.hchip{background:#fff;border:1.5px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 14px;min-height:40px;font-size:15px;font-weight:700}
+.hchip:after{content:" ▾";font-size:12px}.hchip[aria-expanded=true]{border-color:#9aabbd;color:var(--ink);background:#f4f6f9}.hchip[aria-expanded=true]:after{content:" ▴"}
+.hpanel{border-left:3px solid var(--line);padding:4px 0 4px 12px;margin:10px 0 0;font-size:16px}
+.hpanel .wbw{margin:0 0 6px;font-weight:700}.hpanel .wbs{margin:0;padding-left:20px}.hpanel p{margin:0 0 6px}
+.hintbox.first{margin-top:12px}
+.bossbar.kompakt{padding:6px 10px;gap:8px;margin-bottom:10px;border-radius:12px;box-shadow:none;align-items:center}
+.bossbar.kompakt .bava{flex:0 0 30px;height:30px;font-size:18px}
+.bossbar.kompakt .bn{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+.bossbar.kompakt .hp{display:block;flex:1;min-width:50px;margin:0;height:10px}
+.bossbar.kompakt .hpt{margin:0;white-space:nowrap}
+.pleiste.klein{display:flex;align-items:center;gap:8px;padding:4px 10px;font-size:13px;border-width:1.5px;min-height:36px;margin:0 0 10px}
+.pmini{display:inline-flex;gap:3px}.pmini i{width:14px;height:6px;border-radius:3px;background:var(--line)}.pmini i.ok{background:var(--ok)}.pmini i.cur{background:var(--gold)}
+.ptx1{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}.pleiste.klein small{color:var(--blue-d);font-size:15px}
+/* Lückentext im Fokusmodus: aktive Lücke markiert, Auswahl als Chips direkt unter dem Satz */
+.cloze .gap{min-height:40px}
+.cloze .gap.act{border-color:var(--acc);border-style:solid;background:#fff1ea;box-shadow:0 0 0 2px #f6c3a8}
+.gapzone{margin:12px 0 0;border-top:1.5px solid var(--line);padding-top:10px}
+.gapq{font-size:14px;font-weight:700;color:var(--muted);margin:0 0 8px}
+.gapzone .gapopts{display:flex;flex-wrap:wrap;gap:8px}
+.gapzone .opt{min-height:46px;padding:8px 14px;border-radius:999px;width:auto}
+.gapzone .opt.sel{border-color:var(--blue);background:#e3f0f6}
+/* Ruhige Ansicht: keine Planleiste über den Aufgaben, Gegner-Leiste nur als Fortschritt, keine Animationen */
+.ruhig #stepBox .pleiste{display:none}
+.ruhig .bossbar.kompakt{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.ruhig .bossbar.kompakt .bava,.ruhig .bossbar.kompakt .bn{display:none}
+.ruhig .bossbar.kompakt .hp{background:#e3e9f1}.ruhig .bossbar.kompakt .hp i{background:#7a8899}.ruhig .bossbar.kompakt .hpt{color:var(--muted)}
+.ruhig .bava.hit{animation:none}
+@media print{.hpanel[hidden]{display:block!important}.hchips{display:none}}
 @media print{.top,.foot,.calcwin{display:none!important}.shade{position:static;background:none}.sheet{max-height:none;box-shadow:none}}
 </style>
 </head>
@@ -622,6 +663,36 @@ const S0={name:'',points:0,done:{},awarded:{},solved:{},maxStep:{},stepIdx:{},hi
   stufe:null,help:{},ampel:{},notes:{},votes:{},shop:{},team:{},tp:{},kg:{},kette:{},plan:null,balken:null,
   ik:{},fa:{},ikb:{},gruppe:null,ver:{},gp:{}};   // ik: Ich-kann-Ampel je Level (nur lokal) · fa: Fehleranalyse je Schritt · ver: Fehlversuche bis zur Lösung · gp: Ergebnis der Gegenprobe je Level · ikb: Handzeichen-Auswertung (Lehrkraft) · gruppe: 2 oder 3
 let state;
+/* Freigabe für die ganze Klasse: CONFIG.freigabe={url:'../freigabe.json',etappe:N} (build_sim.py --freigabe ... --etappe N).
+   Steht in der Datei {"frei_bis": M} mit M >= N, gilt der freie Modus (FREI): alle Stationen und Schritte offen, Freigabe- und
+   Partnercodes überspringbar, „Lösung zeigen“ sofort. Das Ergebnis wird auf dem Gerät gemerkt, damit es auch offline gilt.
+   Ohne Netz, ohne Datei oder bei file:// bleibt der letzte bekannte Stand. Sagt die Datei „nicht frei“, ist der Modus wieder aus. */
+let FREI=false;
+const FREI_KEY=()=>'la-frei|'+CONFIG.key;
+function freiMerken(on){try{if(on)localStorage.setItem(FREI_KEY(),'1');else localStorage.removeItem(FREI_KEY())}catch(e){}}
+function freiGemerkt(){try{return localStorage.getItem(FREI_KEY())==='1'}catch(e){return false}}
+function freigabeLaden(){const F=CONFIG.freigabe;if(!F||!F.url||!(F.etappe>0))return;FREI=freiGemerkt();
+  if(!/^https?:$/.test(location.protocol)||typeof fetch!=='function')return;
+  fetch(F.url,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const on=Number(d.frei_bis)>=F.etappe;
+    if(on===FREI)return;FREI=on;freiMerken(on);
+    if(!$('#home').classList.contains('hidden'))renderHome();else if(cur)renderStep();
+    if(on)toast('🔓 Deine Lehrkraft hat dieses Lernabenteuer freigeschaltet. Alle Stationen sind offen.')}).catch(()=>{})}
+/* Fortschritt sichern: Datei mit dem Zustand (ohne Lehrkraft-Modus) und einer Prüfsumme gegen Veränderungen von Hand */
+const sichPruef=t=>code4('sicherung|'+t+'|'+CONFIG.key);
+function sicherungSpeichern(){const z=JSON.parse(JSON.stringify(state));z.teacher=false;const t=JSON.stringify(z);
+  const d={app:'lernabenteuer',key:CONFIG.key,titel:CONFIG.title,datum:new Date().toISOString().slice(0,10),stand:t,pruef:sichPruef(t)};
+  const name=('sicherung_'+CONFIG.key+'_'+(state.name||'ohne-name')).replace(/[^\w.-]+/g,'_')+'.json';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download=name;
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+  toast('💾 Sicherung gespeichert: '+esc(name))}
+// Ergebnis: null = ok, sonst Fehlertext
+function sicherungPruefen(txt){let d;try{d=JSON.parse(txt)}catch(e){return 'Das ist keine Sicherungsdatei.'}
+  if(!d||d.app!=='lernabenteuer'||typeof d.stand!=='string')return 'Das ist keine Sicherungsdatei.';
+  if(d.key!==CONFIG.key)return `Diese Sicherung gehört zu einem anderen Lernabenteuer${d.titel?' („'+esc(d.titel)+'“)':''}.`;
+  if(d.pruef!==sichPruef(d.stand))return 'Die Datei wurde verändert und kann nicht eingelesen werden.';
+  return null}
+function sicherungEinlesen(txt){const f=sicherungPruefen(txt);if(f)return f;const t=state.teacher;
+  state=Object.assign(JSON.parse(JSON.stringify(S0)),JSON.parse(JSON.parse(txt).stand));state.teacher=t;save();return null}
 function load(){try{const s=JSON.parse(localStorage.getItem(CONFIG.key));if(s)return Object.assign(JSON.parse(JSON.stringify(S0)),s)}catch(e){}return JSON.parse(JSON.stringify(S0))}
 function save(){try{localStorage.setItem(CONFIG.key,JSON.stringify(state))}catch(e){}}
 /* Lehrkraft-Code: pruefen (Fingerabdruck, ohne Fingerabdruck nur in Testbauten der Klartext aus CONFIG.code) und gemeinsamen Zugang nutzen */
@@ -640,7 +711,12 @@ const timerOn=()=>state.timer==null?!(SACH||stufe()==='e'):!!state.timer;
 const PREIS={j50:10,jzeit:5,hilfe:3,knobel:15};
 const G=(spiel,sach)=>SACH?sach:spiel;
 function variant(S){const v=stufe()==='e'?S.einfach:stufe()==='p'?S.profi:null;return v?Object.assign({},S,v):S}
-function setBodyCls(){document.body.classList.toggle('sachlich',SACH);['e','s','p'].forEach(k=>document.body.classList.toggle('st-'+k,stufe()===k))}
+// Ruhige Ansicht: weniger Leisten und keine Animationen. Standard der Klasse aus kurs.json (CONFIG.ansicht='ruhig', setzt build_sim.py --kurs),
+// die Wahl unter ⚙️ gilt auf dem Gerät für alle Lernabenteuer (Speicher 'la-ansicht': 'ruhig' oder 'voll').
+const ANS_KEY='la-ansicht';
+function ruhig(){let v=null;try{v=localStorage.getItem(ANS_KEY)}catch(e){}return v==='ruhig'||v==='voll'?v==='ruhig':CONFIG.ansicht==='ruhig'}
+function setRuhig(on){try{if(on==null)localStorage.removeItem(ANS_KEY);else localStorage.setItem(ANS_KEY,on?'ruhig':'voll')}catch(e){}setBodyCls()}   // null: zurück zum Standard der Klasse
+function setBodyCls(){document.body.classList.toggle('sachlich',SACH);document.body.classList.toggle('ruhig',ruhig());['e','s','p'].forEach(k=>document.body.classList.toggle('st-'+k,stufe()===k))}
 // Sterne ausgeben (Shop). Lehrkraft-Modus: kostenlos.
 function buy(cost){if(state.teacher)return true;if(state.points<cost){toast(`Dafür fehlen dir noch ${cost-state.points} ⭐.`);return false}
   state.points-=cost;updPts();floatPts('−'+cost);save();return true}
@@ -664,9 +740,9 @@ const FA_ALT={rech:'rechnen',form:'verfahren',begr:'deuten'};   // ids älterer 
 const FA_TYPES=['calc','mcq','cloze','pick','place','seq','decide','sim','akte','fehlersuche','beispiel','team'];
 // Rollen in der Zusammenarbeit (CONFIG.teamrollen überschreibt einzelne Felder). Zu zweit: A rechnet, B prüft und erklärt, Wechsel nach jeder Aufgabe.
 // Zu dritt: C protokolliert (rechnet nicht selbst); die Rollen rotieren bei jedem neuen Level im Uhrzeigersinn.
-function TEAMROLLEN(){const D={A:{name:'Rechner',auftrag:'rechnet vor und sagt jeden Schritt laut',satz:'Ich rechne, weil …'},
-  B:{name:'Prüfer und Erklärer',auftrag:'prüft jeden Schritt und erklärt, warum er stimmt',satz:'Stimmt die Einheit?'},
-  C:{name:'Protokollant',auftrag:'hält Ergebnisse auf dem Lernblatt fest, formuliert Begründungen, gibt der Klasse Rückmeldung, rechnet nicht selbst',satz:'Wir halten fest: …'}},X=CONFIG.teamrollen||{};
+function TEAMROLLEN(){const D={A:{name:'Rechner',kurz:'rechnet',auftrag:'rechnet vor und sagt jeden Schritt laut',satz:'Ich rechne, weil …'},
+  B:{name:'Prüfer und Erklärer',kurz:'prüft',auftrag:'prüft jeden Schritt und erklärt, warum er stimmt',satz:'Stimmt die Einheit?'},
+  C:{name:'Protokollant',kurz:'hält fest',auftrag:'hält Ergebnisse auf dem Lernblatt fest, formuliert Begründungen, gibt der Klasse Rückmeldung, rechnet nicht selbst',satz:'Wir halten fest: …'}},X=CONFIG.teamrollen||{};
   return {A:Object.assign({},D.A,X.A),B:Object.assign({},D.B,X.B),C:Object.assign({},D.C,X.C)}}
 const gruppe=()=>state.gruppe===3?3:2;
 // Bonus-Arten (AFB III, nie „mehr vom Gleichen“): art an bonus-Schritten
@@ -786,10 +862,36 @@ function glossarHTML(){
   return `<dl class="gloss">${ks.map(k=>{const g=GL[k],gr=gram(g);return `<div class="ge"><dt>${g[0]}${gr?`<span class="gram">${gr}</span>`:''}</dt><dd>${g[1]}${g[2]?`<div class="gx">Beispiel: ${g[2]}</div>`:''}</dd></div>`}).join('')}</dl>`+
     (Object.keys(GL).length>ks.length?`<p class="tip">Weitere Begriffe erscheinen, sobald du sie in den Etappen kennenlernst.</p>`:'');
 }
+// Merkkästen der Etappe für den Ordner: jeder fachliche .merke-Kasten aus info-Schritten und Aufgabentexten,
+// genau wie im Abenteuer, aber nur aus Schritten, die der Schüler schon gesehen hat (Lehrkraft und Freigabe: alle).
+// Kästen zum Spiel (Sterne, Gegner-Regeln, Rollen, Freigabecodes) bleiben draußen.
+// Erzwingen: class="merke ordner", ausschließen: class="merke spiel".
+const MERKE_SPIEL=/⭐|So funktioniert|Freigabecode|Lebensbalken|Teambonus|Rückblick|\bRolle [A-C]\b|Shop|Präsentation|\bRang\b|Ränge/;
+function merkeSammeln(){
+  const out=[],gesehen=new Set();
+  homeOrder().forEach(li=>{const L=LEVELS[li];
+    if(!L||L.quiz||L.warm||L.regeln||L.praes||L.plenum||L.klasse||L.sicherheit)return;
+    const alle=state.teacher||FREI||state.done[li];
+    if(!alle&&state.stepIdx[li]==null)return;
+    const bis=alle?L.steps.length-1:Math.max(state.stepIdx[li]||0,state.maxStep[li]||0);
+    const boxes=[];
+    L.steps.forEach((S0,si)=>{if(si>bis)return;const S=variant(S0);let h='';
+      try{h=(S.type==='info'?val(S.html)||'':'')+(S.text?val(S.text):'')}catch(e){return}
+      if(!h||h.indexOf('merke')<0)return;
+      const d=document.createElement('div');d.innerHTML=h;
+      $$('.merke',d).forEach(m=>{if(m.parentElement&&m.parentElement.closest('.merke'))return;
+        const t=plain(m.innerHTML).replace(/\s+/g,' ').trim();
+        if(!t||gesehen.has(t))return;
+        if(!m.classList.contains('ordner')&&(m.classList.contains('spiel')||MERKE_SPIEL.test(t)))return;
+        gesehen.add(t);const c=m.cloneNode(true);
+        $$('input,button,select,textarea',c).forEach(x=>x.parentNode.removeChild(x));boxes.push(c.outerHTML)})});
+    if(boxes.length)out.push(`<h4 class="mkop">${L.title}</h4>`+boxes.join(''))});
+  return out.length?`<div class="mkord">${out.join('')}</div>`:'';
+}
 function openData(tab){
-  const n=Object.keys(GL).filter(k=>state.teacher||state.seen[k]!=null).length;
+  const n=Object.keys(GL).filter(k=>state.teacher||state.seen[k]!=null).length,MK=merkeSammeln();
   sheet(`<h3>📂 Daten & Begriffe</h3><div class="tabs" role="tablist"><button role="tab" data-tab="d" class="${tab!=='g'?'on':''}">📊 Daten & Formeln</button><button role="tab" data-tab="g" class="${tab==='g'?'on':''}">📘 Glossar (${n})</button></div>
-   <div id="dTab" class="${tab==='g'?'hidden':''}">${DATA()}</div><div id="gTab" class="${tab==='g'?'':'hidden'}">${glossarHTML()}</div>
+   <div id="dTab" class="${tab==='g'?'hidden':''}">${MK?`<h4 class="mkkopf">📌 Merkkästen</h4>${MK}<h4 class="mkkopf">📊 Daten</h4>`:''}${DATA()}</div><div id="gTab" class="${tab==='g'?'':'hidden'}">${glossarHTML()}</div>
    <button class="btn sec" style="width:100%;margin-top:12px" data-close>Schließen</button>`,s=>{
     $$('[data-tab]',s).forEach(b=>b.onclick=()=>{const g=b.dataset.tab==='g';$('#dTab',s).classList.toggle('hidden',g);$('#gTab',s).classList.toggle('hidden',!g);$$('[data-tab]',s).forEach(x=>x.classList.toggle('on',x===b))})});
 }
@@ -1016,6 +1118,9 @@ const planKarteOk=(B,k)=>!!B.lv[k].length&&B.lv[k].every(i=>state.done[i]);
 const planHaken=()=>{const B=planB();return B?B.S.schritte.map((x,k)=>planKarteOk(B,k)):[]};
 function planLeiste(li){const B=planB();if(!B||!planSteht())return '';if(li!=null){const L=LEVELS[li];if(!L||L.quiz||L.praes||L===B.L)return ''}
   const ok=planHaken(),cu=ok.indexOf(false);
+  // Über den Aufgaben nur eine Zeile (aktueller Plan-Schritt), die Skizzen stehen auf der Startseite und hinter dem Antippen
+  if(li!=null){const n=B.S.schritte.length,k=cu<0?n:cu+1,x=B.S.schritte[cu];
+    return `<button class="pleiste klein" id="pLeiste" aria-label="Unser Plan, antippen für Details">${G('🧭 ','')}<b>Plan ${Math.min(k,n)}/${n}</b><span class="pmini">${B.S.schritte.map((y,j)=>`<i class="${ok[j]?'ok':j===cu?'cur':''}"></i>`).join('')}</span><span class="ptx1">${x?kCap(x.t):'alle Schritte geschafft'}</span><small>ⓘ</small></button>`}
   return `<button class="pleiste${li!=null?' klein':''}" id="pLeiste" aria-label="Unser Plan, antippen für Details"><span class="plk">${G('🧭 ','')}Unser Plan <small>antippen für Details</small></span><span class="prow">${B.S.schritte.map((x,k)=>
     `<span class="pst ${ok[k]?'ok':k===cu?'cur':''}"><span class="pfig">${x.fig?val(x.fig):''}<i>${ok[k]?'✓':k+1}</i></span><span class="ptx">${ok[k]&&x.fach?x.fach:kCap(x.t)}</span></span>`).join('')}</span></button>`}
 function openPlan(){const B=planB();if(!B)return;const ok=planHaken(),cu=ok.indexOf(false);
@@ -1029,7 +1134,7 @@ const ni=i=>ORIG.length&&ORIG[i]!=null?ORIG[i]:i;   // ursprünglicher Index →
 let cur=null,ctx=null,timers=[];
 function clearTimers(){timers.forEach(t=>clearInterval(t));timers=[]}
 // isOpen: aktuelle Indizes (Engine). levelOpen: ursprüngliche Indizes aus content.js (z. B. levelOpen(4) in DATA()).
-function isOpen(i){if(state.teacher||i===0)return true;
+function isOpen(i){if(state.teacher||FREI||i===0)return true;
   if(FREE()){const L=LEVELS[i];
     if(L.mod){if(!state.done[einIdx()]||modMissing(L.mod).length)return false;const ml=modLevels(L.mod),k=ml.indexOf(i);return k===0||!!state.done[ml[k-1]]}
     let j=i-1;while(j>=0&&LEVELS[j].warm)j--;if(j<0)return true;
@@ -1037,7 +1142,7 @@ function isOpen(i){if(state.teacher||i===0)return true;
     return !!state.done[j]}
   let j=i-1;while(j>=0&&LEVELS[j].warm)j--;return j<0||!!state.done[j]}
 function levelOpen(i){return isOpen(ni(i))}
-function reach(li){const L=LEVELS[li];return (state.done[li]||state.teacher)?L.steps.length-1:Math.min(state.maxStep[li]||0,L.steps.length-1)}
+function reach(li){const L=LEVELS[li];return (state.done[li]||state.teacher||FREI)?L.steps.length-1:Math.min(state.maxStep[li]||0,L.steps.length-1)}
 function updPts(){$('#tPts').textContent='⭐ '+state.points}
 function show(id){['home','level','certView'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id));$('#foot').classList.toggle('hidden',id!=='level');$('#bHome').classList.toggle('hidden',id==='home')}
 function nextOpen(){if(FREE()){const n=homeOrder().find(i=>!state.done[i]&&isOpen(i));return n==null?(LEVELS.some((l,i)=>!state.done[i])?homeOrder().find(i=>!state.done[i]):-1):n}return LEVELS.findIndex((l,i)=>!state.done[i])}
@@ -1161,7 +1266,7 @@ function openLevel(i,si){cur={li:i,si:si!=null?si:(state.done[i]?0:Math.min(stat
 function goStep(si){if(si<0||si>=LEVELS[cur.li].steps.length)return;cur.si=si;renderStep()}
 // Gegner (nicht das Finale): Nach der Einführung wählen die Schüler selbst, welche Aufgabe sie zuerst angreifen.
 const bossFree=li=>{const L=LEVELS[li];return !!(L&&L.boss&&!L.final)};
-const bossOpen=li=>(state.maxStep[li]||0)>=1||!!state.done[li]||state.teacher;
+const bossOpen=li=>(state.maxStep[li]||0)>=1||!!state.done[li]||state.teacher||FREI;
 const bossTodo=li=>LEVELS[li].steps.map((S,i)=>S.type!=='info'&&!S.knobel&&!S.bonus&&!state.solved[li+'-'+i]?i:-1).filter(i=>i>=0);
 function renderDots(){
   const L=LEVELS[cur.li],r=bossFree(cur.li)&&bossOpen(cur.li)?L.steps.length-1:reach(cur.li);
@@ -1169,32 +1274,56 @@ function renderDots(){
   $$('#dots button').forEach(b=>b.onclick=()=>goStep(+b.dataset.s));
 }
 function bossHP(L,li){const ks=L.steps.map((s,i)=>s.type!=='info'&&!s.knobel&&!s.bonus?li+'-'+i:null).filter(Boolean);/* Bonus zählt nie für den Balken */const n=ks.length,d=ks.filter(k=>state.solved[k]).length;return {n,d,hp:Math.round(100*(1-d/n))}}
-function bossBar(L,li){const b=bossHP(L,li),B=L.boss;const el=document.createElement('div');el.className='bossbar';
+// Gegner-Leiste: voll auf der Einführung (Schritt 0), in den Aufgaben eine schmale Zeile mit Balken und „1/3 gelöst“
+const bossTxt=(L,b,k)=>k?`${b.d}/${b.n} gelöst`:SACH?`Fortschritt: ${b.d}/${b.n} Aufgaben gelöst`:`${L.boss.bar}: ${b.hp} % · ${b.d}/${b.n} Aufgaben gelöst`;
+function bossBar(L,li,kompakt){const b=bossHP(L,li),B=L.boss;const el=document.createElement('div');el.className='bossbar'+(kompakt?' kompakt':'');
+  if(kompakt){el.innerHTML=`${SACH?'':`<span class="bava" id="bAva">${B.ava}</span>`}<span class="bn">${SACH?'Prüfauftrag: ':''}${B.name}</span>
+   <span class="hp${SACH?' prog':''}" aria-label="${SACH||ruhig()?'Fortschritt':B.bar}"><i id="bHp" style="width:${SACH||ruhig()?100-b.hp:b.hp}%"></i></span><span class="hpt" id="bHpt">${bossTxt(L,b,1)}</span>`;return el}
   el.innerHTML=SACH?`<div style="flex:1;min-width:0"><div class="bn">Prüfauftrag: ${B.name}</div><div class="bs">${B.role}</div>
    <div class="hp prog" aria-label="Fortschritt"><i id="bHp" style="width:${100-b.hp}%"></i></div><div class="hpt" id="bHpt">Fortschritt: ${b.d}/${b.n} Aufgaben gelöst</div></div>`
   :`<div class="bava" id="bAva">${B.ava}</div><div style="flex:1;min-width:0"><div class="bn">⚔️ ${B.name}</div><div class="bs">${B.role}</div>
    <div class="hp" aria-label="${B.bar}"><i id="bHp" style="width:${b.hp}%"></i></div><div class="hpt" id="bHpt">${B.bar}: ${b.hp} % · ${b.d}/${b.n} Aufgaben gelöst</div></div>`;return el}
-function bossHit(){const L=LEVELS[cur.li],b=bossHP(L,cur.li);const i=$('#bHp');if(!i)return;
-  if(SACH){i.style.width=(100-b.hp)+'%';$('#bHpt').textContent=`Fortschritt: ${b.d}/${b.n} Aufgaben gelöst`;return}
-  i.style.width=b.hp+'%';$('#bHpt').textContent=`${L.boss.bar}: ${b.hp} % · ${b.d}/${b.n} Aufgaben gelöst`;
-  const a=$('#bAva');a.classList.remove('hit');void a.offsetWidth;a.classList.add('hit');
+function bossHit(){const L=LEVELS[cur.li],b=bossHP(L,cur.li);const i=$('#bHp');if(!i)return;const k=!!$('.bossbar.kompakt');
+  $('#bHpt').textContent=bossTxt(L,b,k);
+  // Sachlich und in der ruhigen Ansicht wächst der Fortschritt, sonst sinkt der Balken des Gegners
+  if(SACH||(k&&ruhig())){i.style.width=(100-b.hp)+'%';return}
+  i.style.width=b.hp+'%';if(ruhig())return;
+  const a=$('#bAva');if(!a)return;a.classList.remove('hit');void a.offsetWidth;a.classList.add('hit');
   const r=$('.hp').getBoundingClientRect(),e=document.createElement('div');e.className='dmg';e.textContent='−'+Math.round(100/b.n)+' % '+L.boss.bar;e.style.left=Math.max(4,r.right-150)+'px';e.style.top=(r.bottom+6)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1200)}
 // Hilfen in Reihenfolge; Einsteiger bekommt den „Ersten Schritt“ sofort, Profi zahlt ab der 2. Hilfe.
 function hintPlan(S){const labs=['💡 Denkanstoß','📘 Wort-Hilfe','✏️ Erster Schritt'];const a=(S.hints||[]).map((h,i)=>({lab:labs[i]||'💡 Tipp',html:h,i}));if(S.recap!=null)a.push({lab:'🔁 Rückblick',recap:1});return a}
 function hintLabel(){const P=ctx.plan,n=ctx.hint;if(n>=P.length)return '💡 Alle offen';return n?`💡 Hilfe ${n+1}/${P.length}`:'💡 Hilfe'}
+/* ---------- Hilfen an der Aufgabe: kleine Chips, die ihren Inhalt direkt darunter aufklappen ---------- */
+// „📂 Gegebene Werte“ (data) und „🧰 Wortspeicher“ (wb) sind keine Hilfen im Sinn der Hilfe-Stufen: Sie zählen nie für Ausweis, Gegenprobe oder Lerncoach.
+// Die Aufgabe bleibt beim Aufklappen sichtbar (kein Fenster). Im Druck sind alle Inhalte offen.
+const WB_OFFEN=['write','plenum'];   // Hier formulieren die Schüler selbst: Auf der Stufe Einsteiger ist der Wortspeicher offen.
+const wbHat=S=>!!(S&&S.wb&&((S.wb.w||[]).length||(S.wb.s||[]).length));
+const wbOffen=S=>wbHat(S)&&WB_OFFEN.includes(S.type);
+function metaHTML(h){return h?`<div class="meta">${h}</div>`:''}
+let hcN=0;
+function hilfenHTML(S,wbAuf){const it=[];
+  if(S.data)it.push({lab:S.dataTitle||'📂 Gegebene Werte',html:val(S.data),cls:'hd'});
+  if(wbHat(S))it.push({lab:'🧰 Wortspeicher',cls:'hw',auf:!!wbAuf,html:`${(S.wb.w||[]).length?`<p class="wbw">${S.wb.w.map(k=>GL[k]?T(k):k).join(', ')}</p>`:''}${(S.wb.s||[]).length?`<ul class="wbs">${S.wb.s.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}`});
+  if(!it.length)return '';it.forEach(x=>x.id='hc'+(++hcN));
+  return `<div class="hilfen"><div class="hchips">${it.map(x=>`<button class="hchip" data-hc="${x.id}" aria-expanded="${x.auf?'true':'false'}" aria-controls="${x.id}">${x.lab}</button>`).join('')}</div>${it.map(x=>`<div class="hpanel ${x.cls}" id="${x.id}"${x.auf?'':' hidden'}>${x.html}</div>`).join('')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hc]');if(!b)return;const pn=document.getElementById(b.dataset.hc);if(!pn)return;
+  const auf=pn.hidden;pn.hidden=!auf;b.setAttribute('aria-expanded',auf?'true':'false')});
 function renderStep(){
   clearTimers();
   const L=LEVELS[cur.li],S=variant(L.steps[cur.si]),key=cur.li+'-'+cur.si,was=!!state.solved[key];
   $('#tTitle').textContent=L.title;
   const box=$('#stepBox');box.innerHTML='';
   ctx={attempts:0,hint:0,penal:0,used:0,solved:false,S,key,auto:null,reveal:null,revealed:false,review:was,twin:null,plan:hintPlan(S),retry:false};
-  let first=null;if(stufe()==='e'){first=ctx.plan.find(h=>h.i===2);if(first)ctx.plan=ctx.plan.filter(h=>h!==first)}
+  // Einsteiger: höchstens ein Kasten von selbst offen. Beim Formulieren (write, Haltepunkt) der Wortspeicher, sonst der „Erste Schritt“.
+  const wbAuf=stufe()==='e'&&wbOffen(S);
+  let first=null;if(stufe()==='e'&&!wbAuf){first=ctx.plan.find(h=>h.i===2);if(first)ctx.plan=ctx.plan.filter(h=>h!==first)}
   // Partneraufgabe: der „Erste Schritt“ gehört zur gemeinsamen Aufgabe und erscheint erst dort
   if(first&&S.type==='team'){ctx.first=first;first=null}
   {const pl=planLeiste(cur.li);if(pl){box.insertAdjacentHTML('beforeend',pl);bindLeiste(box)}}
-  if(L.boss)box.appendChild(bossBar(L,cur.li));
+  if(L.boss)box.appendChild(bossBar(L,cur.li,!(cur.si===0&&S.type==='info')));
   if(L.klasse&&S.kr!=null)box.appendChild(kgBanner(L));
-  const next=$('#bNext');next.disabled=!was;next.textContent=cur.si===L.steps.length-1?(L.boss?G('Gegner besiegen ⚔️','Prüfauftrag abschließen'):'Abschließen 🏁'):'Weiter ▶';
+  const next=$('#bNext');next.disabled=!was&&!FREI;   // freier Modus: weiter auch ohne Lösen und ohne Freigabecode
+  next.textContent=cur.si===L.steps.length-1?(L.boss?G('Gegner besiegen ⚔️','Prüfauftrag abschließen'):'Abschließen 🏁'):'Weiter ▶';
   const back=$('#bBack');back.disabled=cur.si===0;back.classList.toggle('hidden',!!L.quiz&&cur.si>0);
   $('#bHint').classList.toggle('hidden',!ctx.plan.length);$('#bHint').textContent=hintLabel();
   const card=document.createElement('div');card.className='card';box.appendChild(card);
@@ -1213,12 +1342,10 @@ function renderStep(){
   else{
     const head=(was&&!L.quiz?`<div class="review">✅ Schon gemeistert – du kannst die Aufgabe wiederholen oder mit „Weiter“ springen.</div>`:'')+
       (S.title?`<div class="kicker">${L.boss?G('⚔️ Aufgabenblock','Prüfauftrag'):L.tag}${S.kr!=null?` · Runde ${S.kr+1}/${KLASSEN[S.kg].K.runden.length}`:''}${S.knobel?' · Knobel-Aufgabe':S.bonus?' · Bonus'+(BONUSART[S.art]?': '+BONUSART[S.art]:'')+' (freiwillig)':''}</div><h3>${S.title}</h3>`:'')+
-      (S.wechsel?`<div class="dwtag">${G('🔄 ','')}Darstellungswechsel: ${S.wechsel}</div>`:'')+blattTag(S,L,cur.si)+rolzHTML(cur.li,cur.si);
-    const tx=S.text?`<p>${typeof S.text==='function'?S.text():S.text}</p>`:'';
-    const dt=S.data?`<details class="given"><summary>${S.dataTitle||'📂 Gegebene Werte'}</summary><div class="gb">${typeof S.data==='function'?S.data():S.data}</div></details>`:'';
-    // Wortspeicher nach Leisen: Wörter (antippbar wie im Text) und Satzbausteine direkt an der Aufgabe; Einsteiger: offen
-    const wbx=S.wb?`<details class="given wb"${stufe()==='e'?' open':''}><summary>🧰 Wörter und Satzbausteine</summary><div class="gb">${(S.wb.w||[]).length?`<p class="wbw">${S.wb.w.map(k=>GL[k]?T(k):k).join(' · ')}</p>`:''}${(S.wb.s||[]).length?`<ul class="wbs">${S.wb.s.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}</div></details>`:'';
-    card.innerHTML=head+tx+dt+wbx+(S.pre?S.pre():'')+(first?`<div class="hintbox first"><b>✏️ Erster Schritt:</b> ${first.html}</div>`:'');
+      metaHTML((S.wechsel?`<span class="dwtag">${G('🔄 ','')}Wechsel: ${S.wechsel}</span>`:'')+blattTag(S,L,cur.si)+rolzHTML(cur.li,cur.si));
+    const tx=S.text?`<p class="auftrag">${typeof S.text==='function'?S.text():S.text}</p>`:'';
+    // Reihenfolge: Auftrag, Diagramm, Hilfen-Chips (Gegebene Werte, Wortspeicher), Erster Schritt, Eingabe
+    card.innerHTML=head+tx+(S.pre?S.pre():'')+hilfenHTML(S,wbAuf)+(first?`<div class="hintbox first"><b>✏️ Erster Schritt:</b> ${first.html}</div>`:'');
     const api={solved:()=>solved(),wrong:()=>{ctx.attempts++;updReveal();offerFehler()},card,setAuto:f=>{ctx.auto=f;ctx.reveal=S.noReveal?null:f}};
     W[S.type](card,S,api);
     const hb=document.createElement('div');hb.id='hintArea';card.appendChild(hb);
@@ -1230,7 +1357,7 @@ function renderStep(){
 }
 function updReveal(){
   if(!ctx.reveal||ctx.solved||$('#revBtn'))return;
-  const n=ctx.plan.length,need=stufe()==='p'?3:2;if(!(ctx.attempts>=need||(n&&ctx.hint>=n)))return;
+  const n=ctx.plan.length,need=stufe()==='p'?3:2;if(!(FREI||ctx.attempts>=need||(n&&ctx.hint>=n)))return;
   const b=document.createElement('button');b.id='revBtn';b.className='btn sec small revealbtn';b.textContent=ctx.S.twin?'👁 Lösung zeigen (danach kommt eine Zwillingsaufgabe)':'👁 Lösung zeigen (dann 0 Punkte für diese Aufgabe)';
   b.onclick=()=>{ctx.revealed=true;ctx.reveal();b.remove();const d=document.createElement('div');d.className='hintbox';d.innerHTML=ctx.S.twin?'👁 <b>So sieht die Lösung aus.</b> Lies sie genau. Darunter wartet eine Zwillingsaufgabe: gleicher Weg, andere Werte. Die löst du jetzt selbst.':'👁 <b>So sieht die Lösung aus.</b> Lies sie genau – mit ◀ kannst du die Aufgabe später nochmal selbst lösen.';$('#hintArea').appendChild(d);if(ctx.S.twin)fehlerGate(showTwin);else offerFehler(true)};
   $('#hintArea').appendChild(b);
@@ -1239,7 +1366,7 @@ function updReveal(){
 function showTwin(){
   if(ctx.twin)return;const T=variant(ctx.S.twin);ctx.twin={attempts:0,ok:false};
   const card=document.createElement('div');card.className='card twin';card.id='twinCard';
-  card.innerHTML=`<div class="kicker">🔁 Zwillingsaufgabe · jetzt du</div>${T.title?`<h3>${T.title}</h3>`:''}${T.text?`<p>${typeof T.text==='function'?T.text():T.text}</p>`:''}${T.data?`<details class="given"><summary>${T.dataTitle||'📂 Gegebene Werte'}</summary><div class="gb">${typeof T.data==='function'?T.data():T.data}</div></details>`:''}${T.pre?T.pre():''}`;
+  card.innerHTML=`<div class="kicker">🔁 Zwillingsaufgabe · jetzt du</div>${T.title?`<h3>${T.title}</h3>`:''}${T.text?`<p class="auftrag">${typeof T.text==='function'?T.text():T.text}</p>`:''}${T.pre?T.pre():''}${hilfenHTML(T)}`;
   $('#stepBox').appendChild(card);
   const api={solved:()=>{if(ctx.twin.ok)return;ctx.twin.ok=true;solved()},wrong:()=>{ctx.twin.attempts++},card,setAuto:f=>{ctx.auto=f}};
   ctx.auto=null;W[T.type](card,T,api);markSeen();
@@ -1269,7 +1396,8 @@ function rolRot(li){return LEVELS.slice(0,li).filter(workLevel).length}
 function rolBelegung(li,si){const L=LEVELS[li],k=L.steps.slice(0,si).filter(x=>!NOROLE.includes(x.type)).length,r=rolRot(li);
   if(gruppe()===3)return {A:r%3+1,B:(r+1)%3+1,C:(r+2)%3+1};const a=(r+k)%2+1;return {A:a,B:3-a}}
 function rolzHTML(li,si){const L=LEVELS[li],S=L.steps[si];if(!S||!workLevel(L)||NOROLE.includes(S.type)||S.kr!=null)return '';const B=rolBelegung(li,si),TR=TEAMROLLEN();
-  return `<button class="rolz" data-rolz aria-label="Rollen in dieser Aufgabe">${G('👥 ','')}<span>Person ${B.A}: ${TR.A.name}</span><span>Person ${B.B}: ${TR.B.name}</span>${B.C?`<span>Person ${B.C}: ${TR.C.name}</span>`:''}<small>ⓘ</small></button>`}
+  const t=(n,R,k)=>`<span>Person ${n}${R.kurz?' '+R.kurz:': '+R.name}${k?',':''}</span>`;
+  return `<button class="rolz" data-rolz aria-label="Rollen in dieser Aufgabe, antippen für die Rollenkarten">${G('👥 ','')}${t(B.A,TR.A,1)}${t(B.B,TR.B,!!B.C)}${B.C?t(B.C,TR.C):''}<small>ⓘ</small></button>`}
 function rollenHTML(){const TR=TEAMROLLEN();
   return `<div class="rolcards">${['A','B','C'].map(r=>`<div class="rolc r${r}"><b>${r} · ${TR[r].name}</b><span>${TR[r].auftrag}</span><i>„${TR[r].satz}“</i></div>`).join('')}</div>
    <p class="tip">Zu zweit: A und B wechseln nach jeder Aufgabe. Zu dritt: C kommt dazu; die Rollen rotieren bei jedem neuen Level im Uhrzeigersinn (A gibt an den linken Nachbarn weiter). Person 1, 2, 3: nach dem Alphabet der Vornamen.</p>`}
@@ -1309,7 +1437,7 @@ function solved(silent,fixed){
   ['#revBtn','#retryBtn'].forEach(s=>{const b=$(s);if(b)b.remove()});
   save();renderDots();
 }
-function floatPts(t){const e=document.createElement('div');e.className='float';e.textContent=t;const r=$('#tPts').getBoundingClientRect();e.style.left=Math.max(4,r.left-10)+'px';e.style.top=(r.bottom+4)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1200)}
+function floatPts(t){if(ruhig())return;const e=document.createElement('div');e.className='float';e.textContent=t;const r=$('#tPts').getBoundingClientRect();e.style.left=Math.max(4,r.left-10)+'px';e.style.top=(r.bottom+4)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1200)}
 // Teambonus der Partner-Etappe: 15 ⭐, je Fehlversuch bei einem gemeinsamen Ergebnis −5, „Lösung zeigen“ zählt wie 3 Fehlversuche.
 function teamBonus(li){const L=LEVELS[li];let e=0;L.steps.forEach((S,si)=>{if(S.type!=='team')return;const k=li+'-'+si,t=state.tp[k]||{};e+=(t.err||0)+(state.help[k]&&state.help[k].r?3:0)});return Math.max(0,15-5*e)}
 function uebenFor(L){return (CONFIG.ueben||[]).filter(u=>u.level===L._o)}
@@ -1329,9 +1457,12 @@ function blattAbschnitt(L,phase){const A=blattSec(L),ik=A.filter(ikOn);if(!A.len
   return A[A.length-1]===L?pre+`Merkkasten ergänzen${ik.length?', Ich-kann-Ampel „nachher“ ankreuzen':''}</div>`:''}
 function finishLevel(){
   const i=cur.li,L=LEVELS[i],first=!state.done[i],r0=rankIdx(),pv=planHaken();
-  state.done[i]=true;let lines=[];
+  // Freier Modus: Wer Aufgaben übersprungen hat, bekommt weder Haken noch Sterne für die Etappe. Beides kommt, sobald alle Aufgaben gelöst sind.
+  const offenFrei=FREI&&L.steps.some((S,si)=>!S.bonus&&!S.knobel&&!['info','freigabe','rolle','ampel'].includes(S.type)&&!state.solved[i+'-'+si]);
+  if(!offenFrei)state.done[i]=true;let lines=[];
   const PB=planB(),pNeu=planSteht()?planHaken().map((v,k)=>v&&!pv[k]?k:-1).filter(k=>k>=0):[];
-  if(first&&!L.regeln&&!L.praes){let b=L.warm||L.plenum?10:20;lines.push(`Etappe geschafft: <b>+${b} ⭐</b>`);
+  if(first&&offenFrei)lines.push('Freier Modus: Haken und Sterne für diese Etappe gibt es, wenn alle Aufgaben gelöst sind.');
+  if(first&&!offenFrei&&!L.regeln&&!L.praes){let b=L.warm||L.plenum?10:20;lines.push(`Etappe geschafft: <b>+${b} ⭐</b>`);
     if(L.boss){b+=30;lines.push(G('Gegner überzeugt','Prüfauftrag erledigt')+': <b>+30 ⭐</b>');}
     if(L.partner){const T=state.team[L._o]||{},tb=teamBonus(i);if(T.solo)lines.push('Allein gelöst (Solo-Freigabe): kein Teambonus');else{b+=tb;lines.push(`Teambonus${tb<15?' (nach Fehlversuchen)':''}: <b>+${tb} ⭐</b>`)}}
     state.points+=b;updPts()}
@@ -1341,8 +1472,8 @@ function finishLevel(){
     if(c!=null){nxI=c;last=false}else if(LEVELS.every((l,j)=>state.done[j]))last=true;else{last=false;toHome=true}}
   const nx=LEVELS[nxI];
   sheet(`<div class="win"><div class="big">${L.boss?L.boss.ava:L.badge.split(' ')[0]}</div>
-   <h3 style="margin:10px 0 4px">${L.boss?L.boss.win:L.title+' – geschafft!'}</h3>
-   <p>Neues Abzeichen: <b>${L.badge}</b>${lines.length?'<br>'+lines.join('<br>'):''}</p>
+   <h3 style="margin:10px 0 4px">${offenFrei?L.title+': durchgesehen':L.boss?L.boss.win:L.title+' – geschafft!'}</h3>
+   <p>${offenFrei?lines.join('<br>'):`Neues Abzeichen: <b>${L.badge}</b>${lines.length?'<br>'+lines.join('<br>'):''}`}</p>
    ${(()=>{const nw=Object.keys(state.seen).filter(k=>state.seen[k]===i&&GL[k]);return nw.length?`<div class="newterms"><b>🆕 Neu gelernt:</b> ${nw.map(k=>GL[k][0]).join(' · ')}<br><small>Alle Begriffe findest du im 📂 unter „Glossar“.</small></div>`:''})()}
    ${pNeu.map(k=>{const x=PB.S.schritte[k];return `<div class="newterms plan"><b>${G('🧭 ','')}Plan-Schritt ${k+1} geschafft:</b> ${kCap(x.t)}${x.fach?`<br>Im Level heißt das: <b>${x.fach}</b>`:''}</div>`}).join('')}
    ${ikOn(L)?'':blattAbschnitt(L,'nach')}
@@ -1353,7 +1484,7 @@ function finishLevel(){
    <button class="btn sec" style="width:100%;margin-top:8px" id="wHome">Zur Übersicht</button></div>`,(s,close)=>{
      $('#wNext',s).onclick=()=>{close();last?renderCert():toHome?renderHome():openLevel(nxI)};$('#wHome',s).onclick=()=>{close();renderHome()};$('#wRep',s).onclick=()=>{close();openLevel(i,0)}});
 }
-function confetti(){if(SACH)return;const cs=['#c2410c','#f2b705','#1b7a47','#17607a','#5b3fc4'];for(let k=0;k<40;k++){const c=document.createElement('div');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=cs[k%5];c.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}}
+function confetti(){if(SACH||ruhig())return;const cs=['#c2410c','#f2b705','#1b7a47','#17607a','#5b3fc4'];for(let k=0;k<40;k++){const c=document.createElement('div');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=cs[k%5];c.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}}
 function quizScore(){return Object.values(state.quiz).filter(Boolean).length}
 
 /* ---------- Ausweis: Rückmeldung, Prüfcode, Ampel ---------- */
@@ -1436,6 +1567,12 @@ function openSettings(){
   <div class="toggle"><span>Stufe: <b>${STUFEN[stufe()][0]}</b></span><button id="sStu">ändern</button></div>
   <div class="toggle"><span>${G('👥 ','')}Wir arbeiten</span><span class="rsel"><button class="chip ${gruppe()===2?'sel':''}" data-sg="2">zu zweit</button><button class="chip ${gruppe()===3?'sel':''}" data-sg="3">zu dritt</button></span></div>
   <div class="toggle"><span>⏱ Countdown im Abschlussquiz</span><button id="sTim" class="${timerOn()?'':'off'}">${timerOn()?'AN':'AUS'}</button></div>
+  <div class="toggle"><span>Ruhige Ansicht<br><small class="tip">weniger Leisten über der Aufgabe, keine Animationen. Gilt für alle Lernabenteuer auf diesem Gerät.</small></span><button id="sRuh" class="${ruhig()?'':'off'}">${ruhig()?'AN':'AUS'}</button></div>
+  <hr style="margin:18px 0;border:0;border-top:1px solid var(--line)"><b>💾 Fortschritt sichern</b>
+  <p class="tip" style="margin:4px 0 8px">Speichert deinen Fortschritt als Datei auf dem Gerät. Geht er verloren (neues Gerät, Browser gelöscht), liest du die Datei hier wieder ein.</p>
+  <button class="btn sec" style="width:100%" id="sBak">💾 Sicherung speichern</button>
+  <button class="btn sec" style="width:100%;margin-top:8px" id="sRes">📂 Sicherung einlesen</button><input type="file" id="sResF" accept=".json,application/json" hidden><div id="sResM" class="tip"></div>
+  ${FREI?'<p class="tip" style="margin:10px 0 0">🔓 Freigeschaltet: Alle Stationen und Schritte sind offen.</p>':''}
   <hr style="margin:18px 0;border:0;border-top:1px solid var(--line)"><b>Für Lehrkräfte</b>
   <p class="tip" style="margin:4px 0 8px">Code eingeben: schaltet alle Etappen frei und zeigt die Lösungsübersicht. Er gilt danach für alle Lernabenteuer auf diesem Gerät.</p>
   <div style="display:flex;gap:8px"><input class="name" id="sPin" placeholder="Code" autocomplete="off"><button class="btn blue" id="sUnl">OK</button></div><div id="sMsg" class="tip"></div>
@@ -1451,9 +1588,17 @@ function openSettings(){
    <button class="btn sec small" style="width:100%;margin-top:6px" id="sCC">Prüfcode berechnen</button><div id="sCR" class="tip"></div></div>`:''}
   <hr style="margin:18px 0;border:0;border-top:1px solid var(--line)">
   <button class="btn sec" style="width:100%" id="sReset">🗑️ Fortschritt löschen</button><button class="btn sec" style="width:100%;margin-top:8px" data-close>Schließen</button>`,(s,close)=>{
+   $('#sBak',s).onclick=sicherungSpeichern;
+   $('#sRes',s).onclick=()=>$('#sResF',s).click();
+   $('#sResF',s).onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();
+     r.onload=()=>{const txt=String(r.result),m=$('#sResM',s),fe=sicherungPruefen(txt);if(fe){m.innerHTML='❌ '+fe;return}
+       const d=JSON.parse(txt),z=JSON.parse(d.stand);m.innerHTML=`Sicherung vom ${esc(d.datum||'?')}${z.name?' von '+esc(z.name):''}, ${Object.keys(z.done||{}).length} Etappen, ${Number(z.points)||0} Punkte. Der jetzige Stand wird ersetzt. <button class="btn blue small" id="sResOk">Einlesen</button>`;
+       $('#sResOk',s).onclick=()=>{sicherungEinlesen(txt);close();renderHome();toast('📂 Sicherung eingelesen.')}};
+     r.readAsText(f);e.target.value=''};
    $('#sSave',s).onclick=()=>{state.name=$('#sName',s).value.trim();save();close();renderHome()};
    $$('[data-sg]',s).forEach(b=>b.onclick=()=>{state.gruppe=+b.dataset.sg;save();$$('[data-sg]',s).forEach(x=>x.classList.toggle('sel',x===b))});
    $('#sStu',s).onclick=()=>{close();pickStufe(()=>{renderHome();openSettings()})};
+   $('#sRuh',s).onclick=e=>{setRuhig(!ruhig());e.target.textContent=ruhig()?'AN':'AUS';e.target.classList.toggle('off',!ruhig());if(cur&&!$('#level').classList.contains('hidden'))renderStep()};
    $('#sTim',s).onclick=e=>{state.timer=!timerOn();save();e.target.textContent=timerOn()?'AN':'AUS';e.target.classList.toggle('off',!timerOn())};
    $('#sUnl',s).onclick=()=>{if(lkStimmt($('#sPin',s).value)){state.teacher=true;LKZ.merken($('#sPin',s).value);save();close();renderHome();openSettings()}else $('#sMsg',s).textContent='Code falsch.'};
    const lkAb=$('#sLko',s);if(lkAb)lkAb.onclick=()=>{state.teacher=false;LKZ.abmelden();save();close();renderHome()};
@@ -1743,7 +1888,7 @@ function mcqW(container,S,onOk,onWrong){
     ob.appendChild(b)});
   container.appendChild(d);d._auto=()=>{const b=$$('.opt',ob).find(x=>x._ok);b&&b.click()};return d;
 }
-function addCheckBtn(c,label,cls){const b=document.createElement('button');b.className='btn '+(cls||'blue');b.style.cssText='width:100%;margin-top:12px';b.textContent=label||'Prüfen ✔';c.appendChild(b);return b}
+function addCheckBtn(c,label,cls){const b=document.createElement('button');b.className='btn '+(cls||'blue');b.style.cssText='width:100%;margin-top:18px';b.textContent=label||'Prüfen ✔';c.appendChild(b);return b}
 // Satzanfänge (Einsteiger): antippen fügt den Anfang ins Textfeld ein.
 function starters(c,ta,list){if(stufe()!=='e'||!list||!list.length)return;const d=document.createElement('div');d.className='starters';d.innerHTML='<span class="tip">Satzanfänge:</span>'+list.map((t,i)=>`<button class="chip" data-i="${i}">${t} …</button>`).join('');
   d.onclick=e=>{const b=e.target.closest('.chip');if(!b||ta.disabled)return;ta.value=(ta.value.trim()?ta.value.trim()+' ':'')+list[+b.dataset.i]+' ';ta.focus();ta.dispatchEvent(new Event('input'))};c.insertBefore(d,ta)}
@@ -1832,19 +1977,28 @@ const W={
     card.appendChild(bs);card.appendChild(fb)});
   api.setAuto(()=>all.forEach(b=>{if(b._ok)b.click()}));
  },
- cloze:(c,S,api)=>{const P=S.parts,sel=P.map(()=>null);
+ // Lückentext im Fokusmodus: eine Lücke ist aktiv, ihre Auswahl steht als Chips direkt unter dem Satz (kein Fenster, der Satz bleibt sichtbar).
+ // Nach jeder Wahl springt der Fokus zur nächsten leeren Lücke. Antippen einer Lücke macht sie aktiv.
+ cloze:(c,S,api)=>{const P=S.parts,sel=P.map(()=>null),ord=P.map(p=>shuffle(p[1].map((t,j)=>j)));let act=0,fertig=false;
   const box=document.createElement('div');box.className='cloze';
-  box.innerHTML='<p>'+P.map((p,i)=>`${p[0]}<button class="gap empty" data-i="${i}">▾ wählen</button>${p[3]||''}`).join(' ')+'</p>';
+  box.innerHTML='<p>'+P.map((p,i)=>`${p[0]}<button class="gap empty" data-i="${i}" aria-label="Lücke ${i+1}">Lücke ${i+1}</button>${p[3]||''}`).join(' ')+'</p><div class="gapzone"><div class="gapq"></div><div class="gapopts"></div></div>';
   c.appendChild(box);
-  const upd=i=>{const g=$(`.gap[data-i="${i}"]`,box);g.classList.remove('okI','badI');g.classList.toggle('empty',sel[i]==null);g.innerHTML=sel[i]==null?'▾ wählen':P[i][1][sel[i]]+' ▾'};
-  box.onclick=e=>{const g=e.target.closest('.gap');if(!g||ctx.solved)return;const i=+g.dataset.i;
-    sheet(`<h3>Wähle passend</h3><div class="gapopts">${shuffle(P[i][1].map((t,j)=>j)).map(j=>`<button class="opt" data-j="${j}">${P[i][1][j]}</button>`).join('')}</div><button class="btn sec" style="width:100%;margin-top:10px" data-close>Abbrechen</button>`,(s,close)=>{
-      $$('.opt',s).forEach(o=>o.onclick=()=>{sel[i]=+o.dataset.j;upd(i);close()})})};
+  const zone=$('.gapzone',box),q=$('.gapq',box),og=$('.gapopts',box);
+  const upd=i=>{const g=$(`.gap[data-i="${i}"]`,box);g.classList.toggle('okI',false);g.classList.toggle('badI',false);g.classList.toggle('empty',sel[i]==null);g.innerHTML=sel[i]==null?`Lücke ${i+1}`:P[i][1][sel[i]]+' ▾'};
+  const zeig=(i,rollen)=>{act=i;$$('.gap',box).forEach(g=>g.classList.toggle('act',+g.dataset.i===i));
+    if(fertig||i<0){q.textContent=fertig?'':'Alle Lücken sind gefüllt. Zum Ändern eine Lücke antippen, sonst prüfen.';og.innerHTML='';zone.classList.toggle('hidden',fertig);return}
+    zone.classList.toggle('hidden',false);q.textContent=`Lücke ${i+1} von ${P.length}: Wähle passend.`;
+    og.innerHTML=ord[i].map(j=>`<button class="opt${sel[i]===j?' sel':''}" data-j="${j}">${P[i][1][j]}</button>`).join('');
+    if(rollen){const r=zone.getBoundingClientRect();if(r.bottom>window.innerHeight-90||r.top<60)zone.scrollIntoView({behavior:'smooth',block:'center'})}};
+  const naechste=i=>{for(let k=1;k<=P.length;k++){const n=(i+k)%P.length;if(sel[n]==null)return n}return -1};
+  box.addEventListener('click',e=>{if(fertig)return;const g=e.target.closest('.gap');if(g){zeig(+g.dataset.i,true);return}
+    const o=e.target.closest('.gapopts .opt');if(o&&act>=0){sel[act]=+o.dataset.j;upd(act);zeig(naechste(act),true)}});
+  zeig(0,false);
   const b=addCheckBtn(c);const say=statusFb(c);const out=document.createElement('div');c.appendChild(out);
-  b.onclick=()=>{if(ctx.solved)return;if(sel.some(v=>v==null)){say('info','✏️ Füll erst alle Lücken.');return}let bad=0;
-    sel.forEach((v,i)=>{const g=$(`.gap[data-i="${i}"]`,box),ok=v===P[i][2];g.classList.add(ok?'okI':'badI');if(!ok)bad++});
-    if(bad){api.wrong();say('bad',`❌ ${bad} Lücke${bad>1?'n stimmen':' stimmt'} noch nicht (rot). Tippe sie an und wähle neu.`);shake(b);return}
-    say('ok','✅ Alles richtig!'+(S.okfb?'<br>'+S.okfb:''));if(S.doc)out.innerHTML=S.doc();api.solved()};
+  b.onclick=()=>{if(fertig||ctx.solved)return;if(sel.some(v=>v==null)){say('info','✏️ Füll erst alle Lücken.');zeig(sel.findIndex(v=>v==null),true);return}let bad=0,erste=-1;
+    sel.forEach((v,i)=>{const g=$(`.gap[data-i="${i}"]`,box),ok=v===P[i][2];g.classList.add(ok?'okI':'badI');if(!ok){bad++;if(erste<0)erste=i}});
+    if(bad){api.wrong();say('bad',`❌ ${bad} Lücke${bad>1?'n stimmen':' stimmt'} noch nicht (rot). Wähle dort neu.`);shake(b);zeig(erste,false);return}
+    say('ok','✅ Alles richtig!'+(S.okfb?'<br>'+S.okfb:''));if(S.doc)out.innerHTML=S.doc();fertig=true;zeig(-1,false);api.solved()};
   api.setAuto(()=>{P.forEach((p,i)=>{sel[i]=p[2];upd(i)});b.click()});
  },
  write:(c,S,api)=>{
@@ -2031,7 +2185,7 @@ const W={
   const pa={};let jAuto=null;
   const ownDone=()=>parts.every(r=>tp.own[r]),codesDone=()=>others.every(r=>tp.codes[r]),myCode=solo?'':teamCode(L,S._ti,me,T.nr);
   parts.forEach(r=>{const P=variant(S[r].teil),box=document.createElement('div');box.className='tpart';sOwn.appendChild(box);
-    box.innerHTML=`<div class="kicker">${solo?`Teil von Rolle ${r}`:'Dein Teil'}${P.title?' · '+P.title:''}</div>${P.text?`<p>${val(P.text)}</p>`:''}${P.data?`<details class="given"><summary>${P.dataTitle||'📂 Gegebene Werte'}</summary><div class="gb">${val(P.data)}</div></details>`:''}${P.pre?P.pre():''}`;
+    box.innerHTML=`<div class="kicker">${solo?`Teil von Rolle ${r}`:'Dein Teil'}${P.title?' · '+P.title:''}</div>${P.text?`<p class="auftrag">${val(P.text)}</p>`:''}${P.pre?P.pre():''}${hilfenHTML(P)}`;
     if(tp.own[r]){box.insertAdjacentHTML('beforeend','<div class="fb ok">✅ Erledigt.</div>');return}
     const sub=document.createElement('div');box.appendChild(sub);let wr=0;const prev=ctx.auto;ctx.auto=null;
     W[P.type](sub,P,{card:sub,solved:()=>{if(tp.own[r])return;tp.own[r]=1;save();step()},
@@ -2047,7 +2201,7 @@ const W={
       if(codesDone()){f.className='fb ok';f.innerHTML='✅ Die Codes stimmen. Jetzt löst ihr die Aufgabe gemeinsam.';b.disabled=true;step()}
       else{f.className='fb '+(bad?'bad':'info');f.innerHTML=bad?'❌ Ein Code stimmt nicht. Prüft: dieselbe Teamnummer? Dieselbe Gruppengröße (zu zweit oder zu dritt)? Jede Rolle genau einmal? Die richtige Rolle? (In den Codes gibt es kein 0, O, 1 oder I.)':'✏️ Es fehlt noch ein Code.';if(bad)shake(b)}}};
   const joint=()=>{const J=variant(S.gemeinsam);
-    sJoint.innerHTML=`<div class="kicker">${G('🤝 ','')}Gemeinsam${J.title?' · '+J.title:''}</div>${J.text?`<p>${val(J.text)}</p>`:''}${J.data?`<details class="given"><summary>${J.dataTitle||'📂 Gegebene Werte'}</summary><div class="gb">${val(J.data)}</div></details>`:''}${J.pre?J.pre():''}
+    sJoint.innerHTML=`<div class="kicker">${G('🤝 ','')}Gemeinsam${J.title?' · '+J.title:''}</div>${J.text?`<p class="auftrag">${val(J.text)}</p>`:''}${J.pre?J.pre():''}${hilfenHTML(J)}
      ${ctx.first?`<div class="hintbox first"><b>✏️ Erster Schritt:</b> ${ctx.first.html}</div>`:''}<p class="tip">${solo?'Nutze alle Rollenkarten.':`So arbeitet ihr: <b>A</b> rechnet vor („${TEAMROLLEN().A.satz}“), <b>B</b> prüft und erklärt („${TEAMROLLEN().B.satz}“), <b>${T.n===3?'C':'B'}</b> hält das Ergebnis auf dem Lernblatt fest („${TEAMROLLEN().C.satz}“). Alle geben das Ergebnis auf dem eigenen Gerät ein.`}</p>`;
     const sub=document.createElement('div');sJoint.appendChild(sub);ctx.auto=null;
     W[J.type](sub,J,{card:sub,solved:()=>solved(),wrong:()=>{ctx.attempts++;tp.err=(tp.err||0)+1;save();updReveal();offerFehler()},setAuto:f=>{ctx.auto=f;ctx.reveal=J.noReveal?null:f}});
@@ -2205,9 +2359,9 @@ function buildQuizLevel(){
    .concat([{type:'quizEnd'}]);
 }
 function start(){
-  if(typeof QUIZ==='undefined')window.QUIZ=[];state=load();if(CONFIG.codeHash)state.teacher=lkAngemeldet();SACH=CONFIG.stil==='sachlich';document.title=CONFIG.title;prepLevels();if(!PRAK())buildQuizLevel();calcInit();setBodyCls();sachInit();
+  if(typeof QUIZ==='undefined')window.QUIZ=[];state=load();if(CONFIG.codeHash)state.teacher=lkAngemeldet();freigabeLaden();SACH=CONFIG.stil==='sachlich';document.title=CONFIG.title;prepLevels();if(!PRAK())buildQuizLevel();calcInit();setBodyCls();sachInit();
   $('#bNext').onclick=()=>{const L=LEVELS[cur.li];if(cur.si<L.steps.length-1){cur.si++;renderStep();return}
-    if(bossFree(cur.li)&&!state.teacher){const td=bossTodo(cur.li);if(td.length){toast(`Noch offen: ${td.map(i=>plain(L.steps[i].title||'Aufgabe')).join(', ')}`);goStep(td[0]);return}}
+    if(bossFree(cur.li)&&!state.teacher&&!FREI){const td=bossTodo(cur.li);if(td.length){toast(`Noch offen: ${td.map(i=>plain(L.steps[i].title||'Aufgabe')).join(', ')}`);goStep(td[0]);return}}
     finishLevel()};
   $('#bBack').onclick=()=>{if(cur&&cur.si>0)goStep(cur.si-1)};
   $('#bHint').onclick=showHint;
@@ -2217,487 +2371,331 @@ function start(){
 /* =================== ENDE ENGINE =================== */
 
 window.FEHLERARTEN=[{"id": "lesen", "t": "Aufgabe falsch gelesen", "e": "👀", "tip": "Lies die Aufgabe noch einmal langsam: Was ist gegeben, was ist gesucht, in welcher Einheit?"}, {"id": "verfahren", "t": "Formel oder Verfahren falsch", "e": "📐", "tip": "Vergleiche deine Formel mit „Daten & Formeln“ im 📂 und mit dem Wortspeicher. Welche Größe gehört wohin?"}, {"id": "rechnen", "t": "Rechenfehler", "e": "🧮", "tip": "Rechne Schritt für Schritt mit dem Rechner nach. Achte auf Vorzeichen, Klammern und das Komma."}, {"id": "deuten", "t": "Begriff unklar", "e": "📘", "tip": "Tippe den Begriff an oder öffne das Glossar im 📂. Erkläre ihn dann deinem Partner in einem Satz."}];
-/* ==== INHALT START: Nuklide, Isotope und Kernaufbau (13GT, Woche 5, 90 min) ==== */
+/* ==== INHALT START: Nuklide, Isotope und Kernaufbau (13GT, Etappe 5, 45 min, sachlich, Lebenswelt Klima, Behauptung prüfen, Faktencheck) ==== */
 const CONFIG={
-  title:'Ein Element, zwei Isotope',
-  org:'Agentur Linienwerk · Wissenschaftsgrafik',
-  mission:'Auftrag: Erklärgrafik U-92',
-  missionText:'Lea schreibt „U-235“ auf das Poster, Noah besteht auf „U-238“. Auf beiden Büchern steht Z = 92. Klärt den Streit und zeichnet ein Scribble der Erklärgrafik für das Museum. Schaffst du alle Etappen und überzeugst die Prüfer?',
-  person:{name:'Noah Berger',role:'Projektleitung Wissenschaftsgrafik',ava:'🧑‍🎨'},
-  defaultName:'Teammitglied', startEmoji:'⚛️🖍️', nameQuestion:'Du arbeitest heute im Grafikteam der Agentur Linienwerk. Wie heißt du?',
-  certTitle:'Nachweis Kernaufbau', certSub:'Nuklide, Isotope und Kernaufbau · Erklärgrafik U-92', certButton:'Meinen Nachweis zeigen',
-  nextTime:'In den Übungen dieser Woche liest du weitere Nuklide und vergleichst Isotope. ⚛️',
-  minuten:90,
-  key:'sim-nuklide-13gt-w05-v1', code:'NUKL13X',
-  board:{wer:'Das Grafikteam der Agentur Linienwerk (eure Klasse). Wir gestalten ein Periodensystem-Poster für das Wissenschaftsmuseum Lichtenau.',
-         ziel:'Ein Scribble der Erklärgrafik für das Poster: Was ist bei U-235 und U-238 gleich, was ist verschieden, und wer hat im Streit recht?',
-         wie:'Teilchen im Kern zählen → Zahlen am Symbol lesen → Zwei Uran-Kerne vergleichen → Elektronen in der Hülle zählen → Scribble zeichnen.'},
-  karte:{vorlage:'labor',symbole:{0:'🖼️',1:'⚛️',2:'🔢',3:'🔎',4:'🔀',5:'🤝',6:'🧪',7:'🖍️',8:'🎯'}},
-  ziele:[{t:'an den zwei kleinen Zahlen neben einem Elementsymbol ablesen, wie viele Teilchen welcher Art im Kern stecken.',level:[1,2]},
-         {t:'erkennen, ob zwei Atome zum selben Element gehören, obwohl ihre Kerne verschieden schwer sind.',level:[4,5]},
-         {t:'sagen, wie viele Elektronen ein neutrales oder ein geladenes Atom hat.',level:[4,5]}],
-  ws:{fach:'Physik 13GT',untertitel:'Nuklide, Isotope und Kernaufbau',dauer:'2 Lernstunden à 45 min',fusszeile:'Erklärgrafik U-92 · Nuklide, Isotope und Kernaufbau'},
-  rankText:{1:'<br>Du darfst Kernangaben auf Postern selbst prüfen.',2:'<br>Du gestaltest die Legenden der Ausstellung.',3:'<br>Deine Erklärgrafik hängt im Museum.'}
+  title:'Kommt das CO₂ aus Vulkanen?',
+  org:'Wissensmagazin, Grafikteam',
+  mission:'Auftrag: Faktencheck Klima',
+  missionText:'Unter einem Klimavideo steht: „Das zusätzliche CO₂ in der Luft kommt aus Vulkanen.“ Du prüfst die Behauptung mit dem Wissen über Atomkerne. Danach gestaltest du einen Faktencheck.',
+  person:{name:'Mara Lindner',role:'Redaktion Wissensmagazin',ava:'👩‍💻'},
+  defaultName:'Teammitglied', startEmoji:'⚛️🌍', nameQuestion:'Du arbeitest heute im Grafikteam eines Wissensmagazins. Wie heißt du?',
+  certTitle:'Nachweis Faktencheck', certSub:'Nuklide, Isotope und Kernaufbau: Faktencheck Klima', certButton:'Meinen Nachweis zeigen',
+  nextTime:'In Etappe 12 rechnest du selbst aus, wie schnell C-14 verschwindet. Damit bestimmen Forscher zum Beispiel das Alter von Ötzi.',
+  minuten:45,
+  stil:'sachlich',
+  kompetenz:['Grundlagen','Anwenden'],
+  key:'sim-isotope-klima-13gt-w05-v1', code:'ISOKLIMA13',
+  board:{wer:'Das Grafikteam eines Wissensmagazins (eure Klasse). Wir prüfen Behauptungen zum Klima und gestalten Faktenchecks.',
+         ziel:'Ein Faktencheck zur Behauptung „Das zusätzliche CO₂ in der Luft kommt aus Vulkanen.“ mit Urteil, Beleg und richtiger Aussage.',
+         wie:'Kerne aus Kugeln bauen → Hülle der Atome vergleichen → Kurve zur Luft lesen → Faktencheck schreiben.'},
+  karte:{vorlage:'labor',symbole:{0:'💬',1:'⚛️',2:'🔋',3:'📋',4:'🎯'}},
+  ziele:[{t:'an den zwei kleinen Zahlen am Elementsymbol ablesen, wie viele Teilchen welcher Art im Kern stecken.',level:[1]},
+         {t:'sagen, wie viele Elektronen ein neutrales oder geladenes Atom hat und warum verschieden schwerer Kohlenstoff chemisch gleich reagiert.',level:[1,2]},
+         {t:'mit diesem Wissen prüfen, woher das zusätzliche CO₂ in der Luft stammt.',level:[3]}],
+  ws:{fach:'Physik 13GT',untertitel:'Nuklide, Isotope und Kernaufbau',dauer:'45 min',fusszeile:'Faktencheck Klima: Nuklide, Isotope und Kernaufbau'},
+  rankText:{1:'<br>Dein Faktencheck ist geprüft und kann erscheinen.'}
 };
-const RANKS=['Praktikant','Junior-Designer','Designer','Art Director'];
+const RANKS=['Grundlagen','Anwenden'];
 
 /* ---------- Daten (mit Python nachgerechnet) ---------- */
-const NU_EL={1:['H','Wasserstoff'],2:['He','Helium'],3:['Li','Lithium'],4:['Be','Beryllium'],5:['B','Bor'],6:['C','Kohlenstoff'],7:['N','Stickstoff'],8:['O','Sauerstoff'],9:['F','Fluor'],10:['Ne','Neon'],
-  11:['Na','Natrium'],12:['Mg','Magnesium'],16:['S','Schwefel'],17:['Cl','Chlor'],19:['K','Kalium'],26:['Fe','Eisen'],29:['Cu','Kupfer'],30:['Zn','Zink'],35:['Br','Brom'],79:['Au','Gold'],82:['Pb','Blei'],92:['U','Uran']};
-const NU_U={a:{A:235,Z:92},b:{A:238,Z:92}};               // U-235 und U-238
-const NU_N=x=>x.A-x.Z;                                     // Neutronenzahl N = A − Z
-const NU_S=(A,Z,X,q)=>K(`{}^{${A}}_{${Z}}\\text{${X}}${q?`^{${q}}`:''}`);   // Nuklidschreibweise als KaTeX
-const NU_COL={p:'#b42318',n:'#8a97a8',e:'#17607a',ink:'#16233a'};
-const NU_FONT='-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif';
+const KL_EL={1:['H','Wasserstoff'],2:['He','Helium'],3:['Li','Lithium'],4:['Be','Beryllium'],5:['B','Bor'],6:['C','Kohlenstoff'],7:['N','Stickstoff'],8:['O','Sauerstoff'],
+  9:['F','Fluor'],10:['Ne','Neon'],11:['Na','Natrium'],12:['Mg','Magnesium'],17:['Cl','Chlor'],92:['U','Uran'],94:['Pu','Plutonium']};
+const KL_C=[{A:12,Z:6},{A:13,Z:6},{A:14,Z:6}];        // C-12, C-13, C-14
+const KL_N=x=>x.A-x.Z;                                   // N = A − Z
+const NU_S=(A,Z,X,q)=>K(`{}^{${A}}_{${Z}}\\text{${X}}${q?`^{${q}}`:''}`);   // Nuklidschreibweise
+const KL_COL={p:'#b42318',ns:'#16233a',e:'#17607a',ink:'#16233a',or:'#c2410c',mut:'#4d5a6b',gold:'#f2b705'};
+const KL_FONT='-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif';
 
-/* Kern als Kugelbild: p Protonen (rot, +), n Neutronen (grau), dicht gepackt */
-function NU_KERN(p,n,o){o=o||{};const N=p+n,W=o.w||300,H=o.h||250,cx=W/2,cy=H/2,r=o.r||20,typ=[];let ip=0,inn=0;
+/* ---------- Grafiken (eigenes SVG, Palette) ---------- */
+// Kugeln eines Kerns: Protonen rot mit Plus, Neutronen hell mit dunklem Rand, gleichmäßig gemischt
+function KL_BALLS(p,n,cx,cy,r,plus){const N=p+n,typ=[];let ip=0,inn=0;
   for(let i=0;i<N;i++){if(inn>=n||(ip<p&&ip*n<=inn*p)){typ.push('p');ip++}else{typ.push('n');inn++}}
-  let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Atomkern mit ${p} Protonen und ${n} Neutronen" style="max-height:min(36vh,260px)" font-family="${NU_FONT}">`;
-  if(!N)s+=`<circle cx="${cx}" cy="${cy}" r="40" fill="none" stroke="#8a97a8" stroke-width="3" stroke-dasharray="8 6"/><text x="${cx}" y="${cy+6}" text-anchor="middle" font-size="17" fill="#4d5a6b">leer</text>`;
-  for(let i=N-1;i>=0;i--){const a=i*2.39996,rr=r*1.12*Math.sqrt(i+0.3),x=cx+rr*Math.cos(a),y=cy+rr*Math.sin(a),t=typ[i];
-    s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${t==='p'?NU_COL.p:NU_COL.n}" stroke="#fff" stroke-width="1.5"/>`+(t==='p'?`<text x="${x.toFixed(1)}" y="${(y+7.5).toFixed(1)}" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">+</text>`:'')}
+  let s='';for(let i=N-1;i>=0;i--){const a=i*2.39996,rr=r*1.1*Math.sqrt(i+0.3),x=(cx+rr*Math.cos(a)).toFixed(1),y=(cy+rr*Math.sin(a)).toFixed(1);
+    s+=typ[i]==='p'?`<circle cx="${x}" cy="${y}" r="${r}" fill="${KL_COL.p}" stroke="#fff" stroke-width="${(r/9).toFixed(1)}"/>`+(plus===false?'':`<text x="${x}" y="${(+y+r*0.38).toFixed(1)}" text-anchor="middle" font-size="${(r*1.1).toFixed(1)}" font-weight="700" fill="#fff">+</text>`)
+      :`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${KL_COL.ns}" stroke-width="${(r/7).toFixed(1)}"/>`}
+  return s}
+function NU_KERN(p,n,o){o=o||{};const W=o.w||300,H=o.h||240;
+  let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Atomkern mit ${p} roten und ${n} hellen Kugeln" style="max-height:min(34vh,240px)" font-family="${KL_FONT}">`;
+  if(!p&&!n)s+=`<circle cx="${W/2}" cy="${H/2}" r="44" fill="none" stroke="${KL_COL.mut}" stroke-width="2.5" stroke-dasharray="7 6"/><text x="${W/2}" y="${H/2+6}" text-anchor="middle" font-size="17" fill="${KL_COL.mut}">leer</text>`;
+  return s+KL_BALLS(p,n,W/2,H/2,o.r||19)+'</svg>'}
+// Nuklidsymbol als SVG-Text: A oben links, Z unten links
+function KL_SYM(x,y,A,Z,X,S,col){S=S||44;col=col||KL_COL.ink;const k=S*0.44;
+  return `<text x="${x}" y="${y}" font-size="${S}" font-weight="700" fill="${col}">${X}</text><text x="${x-3}" y="${y-S*0.56}" text-anchor="end" font-size="${k}" font-weight="700" fill="${col}">${A}</text><text x="${x-3}" y="${y+S*0.08}" text-anchor="end" font-size="${k}" font-weight="700" fill="${KL_COL.p}">${Z}</text>`}
+// Drei Kohlenstoffkerne nebeneinander
+function KL_DREI(o){o=o||{};const cap=o.cap!==false;
+  let s=`<svg viewBox="0 0 600 ${cap?300:236}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kerne von Kohlenstoff-12, Kohlenstoff-13 und Kohlenstoff-14" style="max-height:${o.mh||'min(40vh,300px)'}" font-family="${KL_FONT}">`;
+  KL_C.forEach((c,i)=>{const cx=100+200*i;s+=`<rect x="${cx-92}" y="6" width="184" height="${cap?288:222}" rx="14" fill="${i===2?'#fff7e0':'#fff'}" stroke="${i===2?KL_COL.gold:'#d5dce6'}" stroke-width="2"/>`;
+    s+=KL_BALLS(c.Z,KL_N(c),cx,94,12.5)+KL_SYM(cx-4,212,c.A,c.Z,'C',42);
+    if(cap)s+=`<text x="${cx}" y="250" text-anchor="middle" font-size="19" font-weight="700" fill="${KL_COL.p}">${c.Z} Protonen</text><text x="${cx}" y="276" text-anchor="middle" font-size="19" font-weight="700" fill="${KL_COL.ink}">${KL_N(c)} Neutronen</text>`});
   return s+'</svg>'}
-/* Atom mit Hülle (Modellskizze): Kern mit Z Protonen, e Elektronen als Punkte auf einer Hülle */
-function NU_ATOM(z,e,sym){const W=320,H=220,cx=160,cy=110;
-  let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Atom mit ${z} Protonen und ${e} Elektronen" style="max-height:min(34vh,230px)" font-family="${NU_FONT}">
-   <ellipse cx="${cx}" cy="${cy}" rx="140" ry="92" fill="#eef6f9" stroke="${NU_COL.e}" stroke-width="2" stroke-dasharray="7 5"/>
-   <circle cx="${cx}" cy="${cy}" r="34" fill="${NU_COL.p}"/><text x="${cx}" y="${cy-2}" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">${z} p⁺</text><text x="${cx}" y="${cy+18}" text-anchor="middle" font-size="13" fill="#fff">Kern</text>`;
-  for(let i=0;i<e;i++){const a=-Math.PI/2+i*2*Math.PI/Math.max(e,1);s+=`<circle cx="${(cx+140*Math.cos(a)).toFixed(1)}" cy="${(cy+92*Math.sin(a)).toFixed(1)}" r="9" fill="${NU_COL.e}" stroke="#fff" stroke-width="1.5"/><text x="${(cx+140*Math.cos(a)).toFixed(1)}" y="${(cy+92*Math.sin(a)+5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">−</text>`}
-  if(sym)s+=`<text x="12" y="26" font-size="18" font-weight="700" fill="${NU_COL.ink}">${sym}</text>`;
-  return s+'</svg>'}
-/* Nuklidschreibweise als Bild mit Nummern (Zuordnung im Level 2) */
-function NU_SYMFIG(mode){const b=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="17" fill="#c2410c"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">${n}</text>`;
-  const sol=mode==='sol';
-  return `<svg viewBox="0 0 520 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nuklidschreibweise von Uran 235 mit nummerierten Teilen" style="max-height:min(36vh,240px)" font-family="${NU_FONT}">
-   <text x="180" y="78" text-anchor="end" font-size="46" font-weight="700" fill="${NU_COL.ink}">235</text>
-   <text x="180" y="196" text-anchor="end" font-size="46" font-weight="700" fill="${NU_COL.ink}">92</text>
-   <text x="190" y="180" font-size="150" font-weight="700" fill="${NU_COL.ink}">U</text>
-   <path d="M88 62H56M88 180H56M318 120H352" stroke="#c2410c" stroke-width="3"/>
-   ${sol?`<text x="44" y="68" text-anchor="end" font-size="18" fill="#1b7a47">A</text><text x="44" y="186" text-anchor="end" font-size="18" fill="#1b7a47">Z</text>`:b(36,62,1)+b(36,180,2)+b(372,120,3)}
-  </svg>`}
-const NU_FIG=s=>`<div class="fig">${s}</div>`;
+// Atom mit Hülle: kleiner Kern, Elektronen auf einer gestrichelten Bahn (Modellskizze)
+function KL_ATOM(cx,cy,p,n,e,lab){let s=`<ellipse cx="${cx}" cy="${cy}" rx="118" ry="76" fill="none" stroke="${KL_COL.e}" stroke-width="2" stroke-dasharray="7 6"/>`+KL_BALLS(p,n,cx,cy,7.5,false);
+  for(let i=0;i<e;i++){const a=-Math.PI/2+i*2*Math.PI/e,x=(cx+118*Math.cos(a)).toFixed(1),y=(cy+76*Math.sin(a)).toFixed(1);
+    s+=`<circle cx="${x}" cy="${y}" r="10" fill="${KL_COL.e}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${(+y+5).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">−</text>`}
+  return s+`<text x="${cx}" y="${cy+114}" text-anchor="middle" font-size="21" font-weight="700" fill="${KL_COL.ink}">${lab}</text>`}
+function KL_HUELLE(){return `<svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kohlenstoff-12 und Kohlenstoff-14 mit je sechs Elektronen" style="max-height:min(32vh,236px)" font-family="${KL_FONT}">
+  ${KL_ATOM(150,104,6,6,6,'C-12: 6 Elektronen')}${KL_ATOM(450,104,6,8,6,'C-14: 6 Elektronen')}
+  <text x="300" y="112" text-anchor="middle" font-size="30" font-weight="700" fill="${KL_COL.or}">=</text></svg>`}
+// Modellskizze: C-14-Anteil im CO₂ der Luft sinkt, wenn Kohlenstoff ohne C-14 dazukommt (Verdünnung 1 : (1 + F), keine Messdaten)
+function KL_SKIZZE(o){o=o||{};const X=F=>92+F/3*460,Y=v=>262-v*196;let d='';
+  for(let i=0;i<=60;i++){const F=i/20;d+=(i?'L':'M')+X(F).toFixed(1)+' '+Y(1/(1+F)).toFixed(1)}
+  return `<svg viewBox="0 0 600 312" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Modellskizze: Je mehr Kohlenstoff aus Kohle, Öl und Gas verbrannt wird, desto kleiner wird der C-14-Anteil im CO₂ der Luft" style="max-height:${o.mh||'min(40vh,318px)'}" font-family="${KL_FONT}">
+  <rect x="92" y="40" width="470" height="222" fill="#fff"/>
+  <path d="M92 262H570M92 262V30" stroke="${KL_COL.ink}" stroke-width="2.5" fill="none"/><path d="M580 262l-12-6v12zM92 20l-6 12h12z" fill="${KL_COL.ink}"/>
+  <path d="${d}" fill="none" stroke="${KL_COL.or}" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="${X(0)}" cy="${Y(1)}" r="7" fill="${KL_COL.or}"/>
+  <text x="50" y="150" transform="rotate(-90 50 150)" text-anchor="middle" font-size="22" font-weight="700" fill="${KL_COL.ink}">C-14-Anteil im CO₂ der Luft</text>
+  <text x="574" y="298" text-anchor="end" font-size="21" font-weight="700" fill="${KL_COL.ink}">verbrannter Kohlenstoff aus Kohle, Öl und Gas</text>
+  <rect x="266" y="30" width="300" height="38" rx="19" fill="#fff7e0" stroke="${KL_COL.gold}" stroke-width="1.5"/>
+  <text x="416" y="56" text-anchor="middle" font-size="19" font-style="italic" fill="${KL_COL.ink}">Modellskizze, keine Messdaten</text>
+  ${o.sol?`<text x="${X(1.6)}" y="${Y(1/2.6)-16}" font-size="21" font-weight="700" fill="${KL_COL.or}">Anteil sinkt</text>`:''}</svg>`}
+// Der Kommentar aus dem Einstieg
+function KL_POST(){return `<div style="border:1px solid #d5dce6;border-left:6px solid ${KL_COL.or};border-radius:14px;background:#fff;padding:14px 16px;margin:6px 0 10px">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div style="width:38px;height:38px;border-radius:50%;background:${KL_COL.ink};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">K</div>
+  <div><div style="font-weight:700;color:${KL_COL.ink}">Kommentar</div><div style="font-size:14px;color:${KL_COL.mut}">unter einem Video zum Klima</div></div></div>
+  <p style="font-size:1.25em;line-height:1.35;margin:0;color:${KL_COL.ink};font-weight:600">„Das zusätzliche CO₂ in der Luft kommt aus Vulkanen.“</p></div>`}
+function KL_TAB(){const z=[1,2,3,6,7,8,9,11,12,17,92,94];
+  return `<table class="tb"><tr><th>Element</th><th>Symbol</th><th class="n">Z</th></tr>${z.map(k=>`<tr><td>${KL_EL[k][1]}</td><td>${KL_EL[k][0]}</td><td class="n">${k}</td></tr>`).join('')}</table>`}
+const KL_FIG=s=>`<div class="fig">${s}</div>`;
 
 const GL={
-  proton:['Proton','Ein positiv geladenes Teilchen im Atomkern. Im Kernmodell ist es die rote Kugel mit Plus.','Uran hat 92 davon.',{art:'das',pl:'die Protonen'}],
-  neutron:['Neutron','Ein ungeladenes Teilchen im Atomkern. Es ist etwa so schwer wie ein Proton.','Die graue Kugel im Kernmodell.',{art:'das',pl:'die Neutronen'}],
+  proton:['Proton','Ein positiv geladenes Teilchen im Atomkern. Im Kernmodell ist es die rote Kugel mit Plus.','Kohlenstoff hat 6 davon.',{art:'das',pl:'die Protonen'}],
+  neutron:['Neutron','Ein ungeladenes Teilchen im Atomkern. Es ist etwa so schwer wie ein Proton.','Die helle Kugel im Kernmodell.',{art:'das',pl:'die Neutronen'}],
   nukleon:['Nukleon','Sammelname für die Teilchen im Kern. Protonen und Neutronen sind Nukleonen.','Alle Kugeln im Kernmodell zusammen.',{art:'das',pl:'die Nukleonen'}],
-  protonenzahl:['Protonenzahl','Die Zahl der Protonen im Kern, Zeichen Z. Sie legt fest, welches Element es ist.','Uran: Z = 92',{art:'die',pl:'die Protonenzahlen'}],
-  nukleonenzahl:['Nukleonenzahl','Die Zahl aller Teilchen im Kern, Zeichen A. Sie ist eine Anzahl, keine Masse.','U-235: A = 235',{art:'die',pl:'die Nukleonenzahlen'}],
-  neutronenzahl:['Neutronenzahl','Die Zahl der Neutronen im Kern, Zeichen N. Du rechnest N = A − Z.','U-235: N = 143',{art:'die',pl:'die Neutronenzahlen'}],
-  nuklid:['Nuklid','Eine Atomsorte mit fester Protonenzahl und fester Nukleonenzahl.','U-235 ist ein Nuklid, U-238 ein anderes.',{art:'das',pl:'die Nuklide'}],
-  nuklidschr:['Nuklidschreibweise','Das Elementsymbol mit der Nukleonenzahl oben links und der Protonenzahl unten links.','Die Angabe 235 über 92 vor dem U.',{art:'die',pl:''}],
-  isotop:['Isotop','Atome desselben Elements mit verschieden vielen Neutronen. Sie haben dieselbe Protonenzahl.','U-235 und U-238',{art:'das',pl:'die Isotope'}],
-  ion:['Ion (geladenes Atom)','Ein Atom mit mehr oder weniger Elektronen als Protonen. Deshalb ist es geladen.','Natrium im Kochsalz hat ein Elektron abgegeben.',{art:'das',pl:'die Ionen'}]
+  protonenzahl:['Protonenzahl','Die Zahl der Protonen im Kern, Zeichen Z. Sie legt fest, welches Element es ist.','Kohlenstoff: Z = 6',{art:'die',pl:'die Protonenzahlen'}],
+  nukleonenzahl:['Nukleonenzahl','Die Zahl aller Teilchen im Kern, Zeichen A. Sie ist eine Anzahl, keine Masse.','C-14: A = 14',{art:'die',pl:'die Nukleonenzahlen'}],
+  neutronenzahl:['Neutronenzahl','Die Zahl der Neutronen im Kern, Zeichen N. Du rechnest N = A − Z.','C-14: N = 8',{art:'die',pl:'die Neutronenzahlen'}],
+  nuklid:['Nuklid','Eine Kernsorte mit fester Protonenzahl und fester Nukleonenzahl.','C-12 ist ein Nuklid, C-14 ein anderes.',{art:'das',pl:'die Nuklide'}],
+  nuklidschr:['Nuklidschreibweise','Das Elementsymbol mit der Nukleonenzahl oben links und der Protonenzahl unten links.','Die 14 über der 6 vor dem C.',{art:'die',pl:''}],
+  isotop:['Isotop','Atome desselben Elements mit verschieden vielen Neutronen. Sie haben dieselbe Protonenzahl.','C-12, C-13 und C-14',{art:'das',pl:'die Isotope'}],
+  ion:['Ion (geladenes Atom)','Ein Atom mit mehr oder weniger Elektronen als Protonen. Deshalb ist es geladen.','Li⁺ im Handy-Akku hat ein Elektron abgegeben.',{art:'das',pl:'die Ionen'}]
 };
-const NU_FORM1=()=>`<p><b>Nuklidschreibweise:</b></p>${KD('{}^{A}_{Z}\\text{X}\\qquad N=A-Z')}<p class="tip">A Nukleonenzahl, Z Protonenzahl, N Neutronenzahl, X Elementsymbol</p>`;
-const NU_FORM2=()=>`<p><b>Elektronen:</b> neutrales Atom so viele wie Protonen. Positives Ion: weniger, negatives Ion: mehr.</p>`;
-function NU_TAB(){const z=[1,2,3,6,7,8,9,11,12,16,17,19,26,29,30,35,79,82,92];
-  return `<table class="tb"><tr><th>Element</th><th>Symbol</th><th class="n">Z</th></tr>${z.map(k=>`<tr><td>${NU_EL[k][1]}</td><td>${NU_EL[k][0]}</td><td class="n">${k}</td></tr>`).join('')}</table>`}
-function NU_COMIC(){const P=[['🖼️👩‍🎨','Lea gestaltet ein Periodensystem-Poster und schreibt bei Uran „U-235“.'],['🧑‍🎨📕','Noah korrigiert: „In meinem Buch steht U-238!“'],['📗📕','Beide halten ihre Bücher hoch. Auf beiden steht „Z = 92“.'],['🤔','Lea: „Wer hat denn jetzt recht?“']];
-  return `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0">${P.map((p,i)=>`<div style="background:#fff;border:2px solid #16233a;border-radius:12px;padding:8px"><div style="font-size:13px;color:#4d5a6b">Bild ${i+1}</div><div style="font-size:30px">${p[0]}</div><div>${p[1]}</div></div>`).join('')}</div>`}
-function DATA(){return `<h4 style="margin:4px 0">Ausschnitt Periodensystem</h4>${NU_TAB()}${levelOpen(2)?NU_FORM1():''}${levelOpen(4)?NU_FORM2():''}
- <details style="margin-top:8px"><summary><b>Der Comic aus dem Einstieg</b></summary>${NU_COMIC()}</details>`}
-const NU_BOSS1={name:'Dr. Ilka Sommer',role:'Fachberatung Museum',ava:'🔎'};
-const NU_BOSS2={name:'Herr Okafor',role:'Museumslabor',ava:'🧪'};
+function DATA(){return `<h4 style="margin:4px 0">Die Behauptung</h4>${KL_POST()}<h4 style="margin:12px 0 4px">Ausschnitt Periodensystem</h4>${KL_TAB()}`}
+const KL_BOSS={name:'Jonas Weber',role:'Schlussredaktion',ava:'🧐'};
 
-/* ---------- Simulationen ---------- */
-function NU_simBau(c,api){
-  const ZIEL=[{t:'Helium mit 4 Teilchen im Kern',p:2,n:2},{t:'Kohlenstoff mit 13 Teilchen im Kern',p:6,n:7},{t:'Lithium mit 4 ungeladenen Teilchen',p:3,n:4}];
+/* ---------- Simulation: Kernbaukasten mit Live-Symbol ---------- */
+function KL_simBau(c,api){
+  const ZIEL=[{t:'Kohlenstoff mit 12 Teilchen im Kern',p:6,n:6},{t:'Kohlenstoff mit 13 Teilchen im Kern',p:6,n:7},{t:'Kohlenstoff mit 14 Teilchen im Kern',p:6,n:8}];
   const ok=[0,0,0];let k=0,p=0,n=0,fin=false;
   const tabs=document.createElement('div');tabs.className='btnrow';c.appendChild(tabs);
-  const fig=document.createElement('div');fig.className='fig';c.appendChild(fig);
+  const auf=document.createElement('p');auf.className='task';auf.style.margin='8px 0 6px';c.appendChild(auf);
+  const fig=document.createElement('div');fig.style.cssText='display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:10px';c.appendChild(fig);
   const ro=document.createElement('div');ro.className='readout';ro.style.marginTop='6px';c.appendChild(ro);
   const bt=document.createElement('div');bt.className='btnrow';bt.style.marginTop='8px';
-  bt.innerHTML=`<button class="btn sec small" data-a="p-">− Proton</button><button class="btn blue small" data-a="p+">+ Proton</button><button class="btn sec small" data-a="n-">− Neutron</button><button class="btn blue small" data-a="n+">+ Neutron</button>`;c.appendChild(bt);
+  bt.innerHTML=`<button class="btn sec small" data-a="p-">− rot</button><button class="btn blue small" data-a="p+">+ rot</button><button class="btn sec small" data-a="n-">− hell</button><button class="btn blue small" data-a="n+">+ hell</button>`;c.appendChild(bt);
   const chk=addCheckBtn(c,'Kern prüfen ✔');const say=statusFb(c);const q2=document.createElement('div');c.appendChild(q2);
-  const name=()=>p===0?'kein Element':NU_EL[p]?NU_EL[p][1]:'?';
+  const name=()=>p===0?'kein Element':KL_EL[p]?KL_EL[p][1]:'?';
+  const sym=()=>p===0?'':`<div style="flex:0 0 auto;font-size:2.2em;line-height:1.2;color:${KL_COL.ink};min-width:2.6em;text-align:center">${NU_S(p+n,p,KL_EL[p]?KL_EL[p][0]:'?')}</div>`;
   const draw=()=>{tabs.innerHTML=ZIEL.map((x,i)=>`<button class="btn ${i===k?'blue':'sec'} small" data-i="${i}">${ok[i]?'✅ ':''}Auftrag ${i+1}</button>`).join('');
-    fig.innerHTML=`<p class="task" style="margin:0 0 6px"><b>Auftrag ${k+1}:</b> Baue ${ZIEL[k].t}.</p>`+NU_KERN(p,n);
-    ro.innerHTML=`<span>rot (+): <b>${p}</b></span><span>grau: <b>${n}</b></span><span>alle: <b>${p+n}</b></span><span>Element: <b>${name()}</b></span>`;
-    chk.disabled=ok[k]||ctx.solved};
+    auf.innerHTML=`<b>Auftrag ${k+1}:</b> Baue ${ZIEL[k].t}.`;
+    fig.innerHTML=`<div style="flex:0 1 240px;min-width:0">${NU_KERN(p,n)}</div>${sym()}`;
+    ro.innerHTML=`<span>rot: <b>${p}</b></span><span>hell: <b>${n}</b></span><span>alle: <b>${p+n}</b></span><span>Element: <b>${name()}</b></span>`;
+    chk.disabled=!!ok[k]||ctx.solved};
   tabs.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;k=+b.dataset.i;p=ok[k]?ZIEL[k].p:0;n=ok[k]?ZIEL[k].n:0;draw()};
   bt.onclick=e=>{const b=e.target.closest('[data-a]');if(!b||ok[k])return;const a=b.dataset.a;
     if(a==='p+'&&p<10)p++;if(a==='p-'&&p>0)p--;if(a==='n+'&&n<12)n++;if(a==='n-'&&n>0)n--;draw()};
   chk.onclick=()=>{if(ok[k])return;const Z=ZIEL[k];
-    if(p===Z.p&&n===Z.n){ok[k]=1;say('ok',`✅ Richtig: ${Z.p} Protonen und ${Z.n} Neutronen, zusammen ${Z.p+Z.n} Teilchen. Das ist ${NU_EL[Z.p][1]}.`);
+    if(p===Z.p&&n===Z.n){ok[k]=1;say('ok',`✅ Richtig: ${Z.p} rote und ${Z.n} helle Kugeln, zusammen ${Z.p+Z.n}. Das ist Kohlenstoff.`);
       const nx=ok.indexOf(0);if(nx>=0){k=nx;p=0;n=0}draw();if(nx<0)fertig();return}
     api.wrong();shake(chk);let m;
-    if(p!==Z.p)m=`Dein Kern ist gerade <b>${name()}</b>. Welches Element es ist, hängt nur an der Zahl der roten Teilchen. Schau in 📂 nach, wie viele Protonen ${NU_EL[Z.p][1]} braucht.`;
-    else if(k<2&&p+n!==Z.p+Z.n)m=`Das Element stimmt. Zähle jetzt alle Teilchen: Gesucht sind ${Z.p+Z.n}, du hast ${p+n}.`;
-    else m=`Das Element stimmt. Gesucht sind genau ${Z.n} graue Teilchen, du hast ${n}.`;
+    if(p!==Z.p)m=`Dein Kern ist gerade <b>${name()}</b>. Welches Element es ist, hängt nur an der Zahl der roten Kugeln. Kohlenstoff braucht 6 davon.`;
+    else m=`Das Element stimmt. Zähle jetzt alle Kugeln: Gesucht sind ${Z.p+Z.n}, du hast ${p+n}.`;
     say('bad','❌ '+m)};
-  const fertig=()=>{if(fin)return;fin=true;mcqW(q2,{q:'Du gibst einem Kohlenstoffkern ein graues Teilchen dazu. Was passiert?',o:[
-    {t:'Es bleibt Kohlenstoff, der Kern hat nur ein Teilchen mehr.',ok:1,fb:'Genau. Neutronen sind ungeladen. Sie ändern die Zahl der Teilchen, aber nicht das Element.'},
-    {t:'Es wird Stickstoff, weil jetzt mehr Teilchen im Kern sind.',fb:'Stickstoff braucht 7 Protonen. Ein Neutron ändert die Zahl der Protonen nicht.'},
-    {t:'Der Kern wird negativ geladen, weil etwas Neues dazukommt.',fb:'Neutronen tragen keine Ladung. Der Kern bleibt so positiv wie vorher.'},
-    {t:'Der Kern zerfällt sofort, weil er nicht mehr passt.',fb:'Davon zeigt der Baukasten nichts. Kohlenstoff mit 7 Neutronen gibt es. Das war gerade dein Auftrag 2.'}]},api.solved,api.wrong)};
-  draw();say('info','Tippe auf die Knöpfe und beobachte, wann sich der Name des Elements ändert.');
-  api.setAuto(()=>{ok[0]=ok[1]=ok[2]=1;k=2;p=3;n=4;draw();fertig()});
-}
-function NU_simLadung(c,api){
-  const Z=11;let e=11,done=[0,0],fin=false;
-  const fig=document.createElement('div');fig.className='fig';c.appendChild(fig);
-  const ro=document.createElement('div');ro.className='readout';c.appendChild(ro);
-  const cl=checklist(['Neutrales Natriumatom eingestellt','Natrium wie im Kochsalz eingestellt: ein Elektron abgegeben']);c.appendChild(cl);
-  const say=statusFb(c);const q2=document.createElement('div');c.appendChild(q2);
-  const sym=()=>{const q=Z-e;return q===0?'Na':q>0?`Na${q===1?'⁺':q+'⁺'}`:`Na${q===-1?'⁻':(-q)+'⁻'}`};
-  const draw=()=>{const q=Z-e;fig.innerHTML=NU_ATOM(Z,e,sym());ro.innerHTML=`<span>Protonen: <b>${Z}</b></span><span>Elektronen: <b>${e}</b></span><span>Ladung: <b>${q>0?'+':q<0?'−':''}${Math.abs(q)}</b></span>`};
-  const ctl=ctlRow({label:'Elektronen in der Hülle: ',min:6,max:14,step:1,val:e,fmtV:v=>`<b>${v}</b>`,onChange:v=>{e=v;draw();pruef()}});
-  c.insertBefore(ctl,cl);
-  let wrongs=0;
-  const pruef=()=>{if(fin)return;
-    if(!done[0]){if(e===11){done[0]=1;cl.set(0,true);say('ok','✅ Neutral: 11 Protonen, 11 Elektronen. Die Ladungen gleichen sich aus. Stelle jetzt das Natrium aus dem Kochsalz ein.');}
-      else if(e===12||e===10){say('info',`Ladung ${Z-e>0?'+':'−'}1. Für das neutrale Atom muss die Ladung 0 sein.`)}return}
-    if(!done[1]){if(e===10){done[1]=1;cl.set(1,true);say('ok',`✅ Genau. Ein Elektron fehlt, die positive Ladung des Kerns überwiegt: ${K('\\text{Na}^{+}')}. So ein geladenes Atom heißt ${T('ion','Ion')}.`);fertig()}
-      else if(e===12){wrongs++;api.wrong();say('bad','❌ Jetzt hat das Atom ein Elektron <b>mehr</b>. Natrium gibt im Kochsalz aber eins <b>ab</b>.')}}};
-  const fertig=()=>{if(fin)return;fin=true;mcqW(q2,{q:`Was hat sich beim ${K('\\text{Na}^{+}')} gegenüber dem neutralen Natriumatom geändert?`,o:[
-    {t:'Nur die Zahl der Elektronen in der Hülle.',ok:1,fb:'Genau. Der Kern bleibt gleich: 11 Protonen. Deshalb ist es immer noch Natrium.'},
-    {t:'Die Zahl der Protonen im Kern, deshalb die Ladung.',fb:'Dann wäre es kein Natrium mehr. Die 11 Protonen bleiben, nur ein Elektron fehlt.'},
-    {t:'Ein Neutron ist weg, deshalb ist es jetzt positiv.',fb:'Neutronen sind ungeladen. Sie können die Ladung nicht ändern.'},
-    {t:'Gar nichts, Natrium ist immer positiv geladen.',fb:'Das neutrale Atom hat 11 Elektronen und ist ungeladen. Erst ohne ein Elektron ist es positiv.'}]},api.solved,api.wrong)};
-  draw();say('info','Stelle zuerst das neutrale Natriumatom ein.');
-  api.setAuto(()=>{done=[1,1];cl.set(0,true);cl.set(1,true);e=10;ctl.set(10);draw();fertig()});
+  const fertig=()=>{if(fin)return;fin=true;mcqW(q2,{q:'Du hast drei Kohlenstoffkerne gebaut. Was ist bei allen drei gleich?',o:[
+    {t:'Die Zahl der roten Kugeln: bei allen sechs.',ok:1,fb:'Genau. Die roten Kugeln legen das Element fest. Alle drei Kerne sind Kohlenstoff.'},
+    {t:'Die Zahl aller Kugeln: bei allen zwölf.',fb:'Die Kerne haben 12, 13 und 14 Kugeln. Die Gesamtzahl ist verschieden.'},
+    {t:'Die Zahl der hellen Kugeln: bei allen sechs.',fb:'Die hellen Kugeln ändern sich: 6, 7 und 8. Gleich bleibt die andere Sorte.'},
+    {t:'Nichts, es sind drei verschiedene Elemente.',fb:'Der Baukasten zeigte jedes Mal „Kohlenstoff“. Das Element hängt nur an den roten Kugeln.'}]},api.solved,api.wrong)};
+  draw();say('info','Tippe auf die Knöpfe. Beobachte das Element und das Zeichen rechts neben dem Kern.');
+  api.setAuto(()=>{ok[0]=ok[1]=ok[2]=1;k=2;p=6;n=8;draw();fertig()});
 }
 
-/* ---------- Abschlussdokument ---------- */
-function NU_KARTE(x,lab){const N=NU_N(x);return `<div style="flex:1 1 200px;border:2px solid #16233a;border-radius:12px;padding:8px;background:#fff;text-align:center">
-  <div style="font-size:26px">${NU_S(x.A,x.Z,'U')}</div>
-  <svg viewBox="0 0 160 110" style="max-height:110px" role="img" aria-label="Kern ${lab}"><circle cx="80" cy="55" r="${x.A===238?50:48}" fill="#f6e3e1" stroke="#b42318" stroke-width="3"/><text x="80" y="50" text-anchor="middle" font-size="17" font-weight="700" fill="#b42318" font-family="${NU_FONT}">${x.Z} p⁺</text><text x="80" y="72" text-anchor="middle" font-size="17" font-weight="700" fill="#4d5a6b" font-family="${NU_FONT}">${N} n</text></svg>
-  <table class="tb" style="margin:4px auto"><tr><td>Protonen</td><td class="n">${x.Z}</td></tr><tr><td>Neutronen</td><td class="n">${N}</td></tr><tr><td>Elektronen</td><td class="n">${x.Z}</td></tr></table></div>`}
-function NU_doc(){return `<div class="doc"><div class="stamp">⚛️</div><h4>Erklärgrafik: Ein Element, zwei Isotope</h4>
-<div style="display:flex;flex-wrap:wrap;gap:8px">${NU_KARTE(NU_U.a,'U-235')}${NU_KARTE(NU_U.b,'U-238')}</div><dl>
-<dt>Legende</dt><dd>${K('{}^{A}_{Z}\\text{X}')}: oben die Nukleonenzahl A, unten die Protonenzahl Z, X das Elementsymbol. ${K('N=A-Z')}. A ist eine Anzahl, keine Masse in Gramm.</dd>
-<dt>Gleich</dt><dd>92 Protonen, also beide Uran. 92 Elektronen, deshalb verhalten sich beide chemisch fast gleich.</dd>
-<dt>Verschieden</dt><dd>143 und 146 Neutronen: 3 Neutronen Unterschied.</dd>
-<dt>Antwort an Lea und Noah</dt><dd>${esc(state.sim.antwort||'—')}</dd>
-<dt>Erstellt von</dt><dd>${nm()} · Agentur Linienwerk · ${new Date().toLocaleDateString('de-DE')}</dd></dl></div>`}
-function NU_docText(){return ['Erklärgrafik: Ein Element, zwei Isotope','',
- 'U-235: 92 Protonen, 143 Neutronen, 92 Elektronen.','U-238: 92 Protonen, 146 Neutronen, 92 Elektronen.',
- 'Legende: A oben = Nukleonenzahl, Z unten = Protonenzahl, X = Elementsymbol, N = A − Z. A ist eine Anzahl, keine Masse in Gramm.',
- 'Gleich: 92 Protonen, also beide Uran, gleiche Elektronenhülle. Verschieden: 3 Neutronen.',
- 'Antwort an Lea und Noah: '+(state.sim.antwort||'—'),'Erstellt von: '+(state.name||CONFIG.defaultName)].join('\n')}
+/* ---------- Plan im Einstieg: Skizzen ---------- */
+function KL_SKB(p,n,cx,cy,r){return KL_BALLS(p,n,cx,cy,r,false).replace(/stroke-width="[\d.]+"/g,`stroke-width="${Math.max(.5,r*.28).toFixed(2)}"`)}
+const KL_SK_KERNE=()=>SKIZZE(KL_SKB(6,6,36,46,4.6)+KL_SKB(6,8,86,46,4.6),{aria:'Zwei Kerne aus Kugeln'});
+const KL_SK_HUELLE=()=>SKIZZE(`<ellipse cx="60" cy="45" rx="48" ry="30" stroke-dasharray="6 5"/>`+KL_SKB(3,3,60,45,4)+[0,1,2,3,4,5].map(i=>{const a=-Math.PI/2+i*Math.PI/3;return `<circle cx="${(60+48*Math.cos(a)).toFixed(1)}" cy="${(45+30*Math.sin(a)).toFixed(1)}" r="4.5" fill="${KL_COL.e}" stroke="none"/>`}).join(''),{aria:'Kern mit Elektronen auf einer Hülle'});
+const KL_SK_KURVE=()=>SKIZZE(`<path d="M18 8V80H114"/><path d="M22 16C38 46 60 60 110 68" stroke="${KL_COL.or}" stroke-width="3.5"/>`,{aria:'Fallende Kurve'});
+const KL_PRODUKT=()=>SKIZZE.blatt(`<text x="36" y="15" font-size="6" font-weight="700" fill="${KL_COL.ink}" stroke="none">Faktencheck</text>
+  ${KL_SKB(6,6,43,32,1.6)}${KL_SKB(6,8,57,32,1.6)}
+  <path d="M68 22V44H88" stroke-width="1.2"/><path d="M70 25C74 35 78 39 87 41" stroke="${KL_COL.or}" stroke-width="1.8"/>
+  <rect x="38" y="49" width="44" height="11" rx="2" fill="none" stroke="${KL_COL.p}" stroke-width="1.4" transform="rotate(-4 60 54)"/>
+  <text x="60" y="57.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="${KL_COL.p}" stroke="none" transform="rotate(-4 60 54)">stimmt nicht</text>`,{zeilen:1,aria:'Faktencheck-Karte mit zwei Kernen, fallender Kurve und Stempel'});
 
-/* ---------- Aufwärmen: 3 Fragen aus den Wochen 1 und 2 ---------- */
 const AUFWAERMEN=[
- {woche:1,q:'Lea zeichnet einen Atomkern als Haufen bunter Kugeln. Was leistet so ein Modell?',o:[
-   {t:'Es vereinfacht und macht den Aufbau sichtbar.',ok:1,fb:'Genau. Ein Modell ist kein Foto. Es hilft, Beobachtungen zu erklären.'},
-   {t:'Es zeigt den Kern genau so, wie er aussieht.',fb:'Modelle vereinfachen. Echte Kerne sind keine bunten Kugeln.'},
-   {t:'Es ist wertlos, weil echte Kerne keine Farbe haben.',fb:'Modelle bleiben in ihrem Gültigkeitsbereich nützlich, auch ohne echte Farben.'},
-   {t:'Es ersetzt jede Messung am echten Atom.',fb:'Ein Modell muss sich an Beobachtungen messen lassen. Es ersetzt sie nicht.'}]},
- {woche:2,q:'Wo steckt nach Rutherford fast die gesamte Masse eines Atoms?',o:[
-   {t:'im winzigen, positiv geladenen Kern',ok:1,fb:'Richtig. Der Kern ist winzig, trägt aber fast die ganze Masse.'},
-   {t:'in der Hülle, weil sie viel Platz einnimmt',fb:'Die Hülle ist groß, aber Elektronen sind sehr leicht.'},
-   {t:'gleichmäßig verteilt wie bei Thomson',fb:'Die seltene starke Rückstreuung widerspricht einer gleichmäßigen Verteilung.'},
-   {t:'im leeren Raum zwischen Kern und Hülle',fb:'Dort ist überwiegend leerer Raum ohne massereiches Streuzentrum.'}]},
- {woche:2,q:'Ein Atom ist nach außen elektrisch neutral. Was folgt daraus?',o:[
-   {t:'Plus und Minus sind gleich groß.',ok:1,fb:'Genau. Die positive Ladung des Kerns und die negative der Elektronen gleichen sich aus.'},
-   {t:'Es enthält keine geladenen Teilchen.',fb:'Kern und Elektronen sind geladen. Nur zusammen ist das Atom neutral.'},
-   {t:'Es hat nur positive Ladung im Kern.',fb:'Dann wäre das Atom positiv geladen.'},
-   {t:'Minus ist doppelt so groß wie Plus.',fb:'Dann wäre das Atom negativ geladen.'}]}
+ {woche:2,q:'Wo steckt nach Rutherford fast die ganze Masse eines Atoms?',o:[
+   {t:'Im winzigen, positiv geladenen Kern.',ok:1,fb:'Genau. Der Kern ist winzig, trägt aber fast die ganze Masse.'},
+   {t:'In der Hülle, weil sie viel Platz braucht.',fb:'Die Hülle ist groß, aber Elektronen sind sehr leicht.'},
+   {t:'Gleichmäßig verteilt im ganzen Atom.',fb:'So dachte Thomson. Die Rückstreuung der Teilchen widerspricht dem.'},
+   {t:'Im leeren Raum zwischen Kern und Hülle.',fb:'Dort ist fast nichts. Die Masse sitzt im Kern.'}]},
+ {woche:2,q:'Ein Atom ist nach außen neutral. Was folgt daraus?',o:[
+   {t:'Positive und negative Ladung sind gleich groß.',ok:1,fb:'Richtig. Die Ladungen von Kern und Hülle gleichen sich aus.'},
+   {t:'Es enthält gar keine geladenen Teilchen.',fb:'Kern und Elektronen sind geladen. Nur zusammen ist das Atom neutral.'},
+   {t:'Es enthält nur positive Ladung im Kern.',fb:'Dann wäre das Atom nach außen positiv.'},
+   {t:'Die negative Ladung ist doppelt so groß.',fb:'Dann wäre das Atom nach außen negativ.'}]},
+ {woche:1,q:'Du zeichnest einen Atomkern als Haufen Kugeln. Was leistet dieses Modell?',o:[
+   {t:'Es vereinfacht und zeigt den Aufbau.',ok:1,fb:'Genau. Ein Modell ist kein Foto, aber es macht den Aufbau sichtbar.'},
+   {t:'Es zeigt den Kern genau wie in echt.',fb:'Modelle vereinfachen. Echte Kerne sehen nicht wie Kugeln aus.'},
+   {t:'Es ist wertlos, weil Kerne keine Farbe haben.',fb:'Farben sind ein Hilfsmittel. In seinem Bereich ist das Modell nützlich.'},
+   {t:'Es ersetzt jede Messung im Labor.',fb:'Modelle müssen zu Messungen passen. Sie ersetzen sie nicht.'}]}
 ];
-
-/* ---------- Plan im Einstieg: Mini-Skizzen und Bild des fertigen Scribbles ---------- */
-const NU_SK_KERN='<circle cx="60" cy="45" r="30"/><circle cx="50" cy="38" r="7" fill="#b42318" stroke="none"/><circle cx="66" cy="36" r="7" fill="#8a97a8" stroke="none"/><circle cx="58" cy="52" r="7" fill="#b42318" stroke="none"/><circle cx="72" cy="52" r="7" fill="#8a97a8" stroke="none"/><circle cx="46" cy="54" r="7" fill="#8a97a8" stroke="none"/>';
-const NU_SK_SYM='<rect x="52" y="22" width="40" height="52" rx="4"/><rect x="24" y="16" width="20" height="12" rx="2" fill="#c2410c" stroke="none"/><rect x="24" y="62" width="20" height="12" rx="2" fill="#c2410c" stroke="none"/>';
-const NU_SK_ZWEI='<circle cx="36" cy="46" r="22"/><circle cx="86" cy="46" r="26"/><path d="M58 46h2M62 46h2" />';
-const NU_SK_HUELLE='<ellipse cx="60" cy="45" rx="48" ry="32" stroke-dasharray="6 4"/><circle cx="60" cy="45" r="12" fill="#b42318" stroke="none"/><circle cx="12" cy="45" r="5" fill="#17607a" stroke="none"/><circle cx="108" cy="45" r="5" fill="#17607a" stroke="none"/><circle cx="60" cy="13" r="5" fill="#17607a" stroke="none"/>';
-const NU_PRODUKT=()=>SKIZZE.blatt(`<text x="36" y="16" font-size="7" font-weight="700" fill="#132033" stroke="none">Erklärgrafik</text>
-  <circle cx="47" cy="34" r="9" fill="#f6e3e1" stroke="#b42318" stroke-width="1.5"/><circle cx="73" cy="34" r="10" fill="#f6e3e1" stroke="#b42318" stroke-width="1.5"/>
-  <text x="47" y="51" text-anchor="middle" font-size="6" fill="#132033" stroke="none">235</text><text x="73" y="51" text-anchor="middle" font-size="6" fill="#132033" stroke="none">238</text>`,{zeilen:2,aria:'Scribble mit zwei Kernen, Zahlen und Legende'});
 
 /* ---------- Etappen ---------- */
-const H1='Stunde 1 · 45 min',H2='Stunde 2 · 45 min';
+const H1='Stunde 1 · 45 min';
 const LEVELS=[
-/* ===== 0 Einstieg ===== */
-{title:'Einstieg: Der Poster-Streit',tag:'Einstieg',sub:'Wer sind wir? Was ist das Ziel? Wie erreichen wir es?',badge:'🧭 Auftrag geklärt',num:'✉️',hour:H1,short:'Einstieg',steps:[
- {type:'info',html:()=>person(`<p>Hallo ${nm()}! Wir gestalten für das Wissenschaftsmuseum Lichtenau ein Periodensystem-Poster. Beim Uran sind Lea und ich uns nicht einig. Schau dir den Comic an.</p>`)+NU_COMIC()+
-   `<div class="task"><b>Dein Auftrag:</b> Überlege, was bei beiden Angaben gleich ist und was sich unterscheidet. Danach klärt ihr gemeinsam im Plenum: <b>Wer sind wir? Was ist das Ziel?</b> Den Comic findest du jederzeit unter 📂.</div><p class="tip">Agentur, Museum und Personen sind für den Unterricht erfunden.</p>`},
- {type:'vote',id:'m1',phase:'vor',title:'Abstimmung vorher',q:'„U-235 und U-238 sind zwei verschiedene Elemente, weil ihre Zahlen verschieden sind.“ Stimmt das?'},
- {type:'kette',title:'Frage 3: Wie erreichen wir das Ziel?',
-  ziel:'Das Scribble der Erklärgrafik zeichnen',bild:()=>NU_PRODUKT(),
-  schritte:[{t:'Teilchen im Kern zählen',fig:()=>SKIZZE(NU_SK_KERN),fach:'Proton und Neutron',level:1},
-            {t:'Zahlen am Symbol lesen',fig:()=>SKIZZE(NU_SK_SYM),fach:'Nuklidschreibweise',level:[2,3]},
-            {t:'Zwei Uran-Kerne vergleichen',fig:()=>SKIZZE(NU_SK_ZWEI),fach:'Isotop',level:4},
-            {t:'Elektronen in der Hülle zählen',fig:()=>SKIZZE(NU_SK_HUELLE),fach:'Ion',level:[5,6]}],
-  warum:['Erst wenn klar ist, woraus ein Kern besteht, kann man Zahlen dazu lesen.','Die Legende der Grafik erklärt genau die beiden Zahlen am Symbol.','Der Vergleich braucht die Zahlen beider Kerne.','Zum Schluss nennt die Grafik auch die Elektronen, damit klar wird, warum sich beide gleich verhalten.'],
-  hints:['Schau auf das Bild der Erklärgrafik. Was steht darauf?','Vergleichen kann man erst, wenn man die Zahlen beider Kerne lesen kann.','Ganz am Anfang wird gezählt, was im Kern steckt.']},
- {type:'info',html:()=>person(`<p>Stark, ${nm()}! Ihr habt den Auftrag verstanden. Hier ist euer Fahrplan. Unterwegs warten zwei Prüfer aus dem Museum, die jede Angabe genau ansehen. Überzeugt sie!</p>`)+
+/* ===== 0 Einstieg: Behauptung prüfen ===== */
+{title:'Einstieg: Kommt das CO₂ aus Vulkanen?',tag:'Einstieg',sub:'Abstimmen, Ziel klären, Plan ordnen',badge:'🧭 Auftrag geklärt',num:'💬',hour:H1,short:'Einstieg',steps:[
+ {type:'info',html:()=>person(`<p>Dieser Kommentar steht unter einem Video zum Klima. Viele glauben das. Wir prüfen ihn für unser Magazin.</p>`)+KL_POST()+
+   `<div class="task"><b>Dein Auftrag:</b> Stimme zuerst ab, ohne nachzuschlagen. Danach klärt ihr gemeinsam in der Klasse: <b>Wer sind wir? Was ist das Ziel?</b></div><p class="tip">Magazin und Personen sind für den Unterricht erfunden.</p>`},
+ {type:'vote',id:'m1',phase:'vor',title:'Abstimmung vorher',q:'„Das zusätzliche CO₂ in der Luft kommt aus Vulkanen.“ Stimmt das?',o:['Stimmt','Stimmt teilweise','Stimmt nicht','Weiß ich nicht']},
+ {type:'kette',title:'Wie erreichen wir das Ziel?',
+  ziel:'Den Faktencheck zur Vulkan-Behauptung schreiben',bild:()=>KL_PRODUKT(),
+  schritte:[{t:'Kerne aus Kugeln bauen',fig:KL_SK_KERNE,fach:'Isotope',level:1},
+            {t:'Hülle der Atome vergleichen',fig:KL_SK_HUELLE,fach:'Elektronen und Ionen',level:2},
+            {t:'Kurve zur Luft lesen',fig:KL_SK_KURVE,fach:'C-14-Anteil',level:3}],
+  warum:['Erst wenn wir wissen, was im Kern steckt, können wir die Sorten von Kohlenstoff unterscheiden.','Die Hülle erklärt, warum alle Sorten von Kohlenstoff gleich im CO₂ landen.','Erst die Kurve liefert den Beleg für den Faktencheck.'],
+  hints:['Schau auf das Bild der Faktencheck-Karte. Was ist darauf zu sehen?','Die Kurve ist der Beleg. Sie kommt kurz vor dem Text.','Ganz am Anfang schauen wir in den Kern.']},
+ {type:'info',html:()=>person(`<p>Gut, ${nm()}. Der Plan steht. Am Ende prüft die Schlussredaktion euren Faktencheck.</p>`)+
    `<div class="mission" style="margin-top:6px"><h3>🧭 Unser Auftrag</h3><dl><dt>Wer?</dt><dd>${CONFIG.board.wer}</dd><dt>Ziel?</dt><dd>${CONFIG.board.ziel}</dd><dt>Wie?</dt><dd>${CONFIG.board.wie}</dd></dl></div>
-   <div class="task"><b>Stunde 1:</b> Level 1 Bausteine → Level 2 Zahlen am Symbol → ⚔️ Fachberatung → Level 3 Gleiches Element?<br><b>Stunde 2:</b> 🤝 Calcium im Knochen → ⚔️ Museumslabor → 🏁 Erklärgrafik → 🎯 Quiz</div>
-   <div class="merke"><b>🎖 Dein Rang:</b> Du startest als <b>Praktikant</b>. Jeder überzeugte Prüfer bringt dich einen Rang höher: Junior-Designer → Designer → Art Director.</div>`}
+   <div class="task"><b>Fahrplan:</b> Level 1 Was im Kern steckt → 🤝 Partneraufgabe Akku → 📋 Prüfauftrag Faktencheck → 🎯 Quiz</div>
+   <div class="merke spiel"><b>Kompetenzstufe:</b> Du startest bei „Grundlagen“. Der abgeschlossene Prüfauftrag bringt dich zur Stufe „Anwenden“.</div>`}
 ]},
 /* ===== 1 Level 1 ===== */
-{title:'Level 1: Die Bausteine des Kerns',blatt:'1',tag:'Lernabschnitt 1',sub:'Protonen, Neutronen, Nukleonen',badge:'⚛️ Kernbauer',num:1,hour:H1,short:'Bausteine',
- ichkann:['Ich kann sagen, aus welchen Teilchen ein Atomkern besteht.','Ich kann sagen, welche Zahl festlegt, um welches Element es sich handelt.'],
+{title:'Level 1: Was im Kern steckt',blatt:'1',tag:'Lernabschnitt 1',sub:'Kerne, Zeichen, Sorten und Ladung',badge:'⚛️ Kernaufbau',num:1,hour:H1,short:'Kerne',
+ ichkann:['Ich kann einen Kern nach Vorgabe aus roten und hellen Kugeln bauen.','Ich kann an den zwei kleinen Zahlen am Elementsymbol ablesen, wie viele Teilchen welcher Art im Kern stecken.','Ich kann sagen, wie viele Elektronen ein neutrales oder ein geladenes Atom hat.'],
  steps:[
- {type:'info',html:()=>person(`<p>Bevor wir Zahlen auf das Poster schreiben, schauen wir in den Kern. Dort sitzen zwei Sorten von Teilchen.</p>`)+
-   `<div class="merke"><ul><li>Ein ${T('proton')} ist positiv geladen. Im Modell: rote Kugel mit Plus.</li><li>Ein ${T('neutron')} ist ungeladen und etwa genauso schwer. Im Modell: graue Kugel.</li><li>Protonen und Neutronen zusammen heißen ${T('nukleon','Nukleonen')}.</li></ul></div>
-   <div class="task"><b>Ziel dieses Levels:</b> Du findest heraus, welche Teilchen festlegen, um welches Element es sich handelt.</div>`,
-  einfach:{html:()=>person(`<p>Im Kern sitzen zwei Sorten von Teilchen.</p>`)+`<div class="merke"><ul><li>Ein ${T('proton')} ist positiv. Es ist rot mit Plus.</li><li>Ein ${T('neutron')} hat keine Ladung. Es ist grau.</li><li>Beide zusammen heißen ${T('nukleon','Nukleonen')}.</li></ul></div>`}},
- {type:'sim',title:'Der Kernbaukasten',text:`${OP('Baue')} die drei Kerne aus den Aufträgen. Tippe auf die Knöpfe und beobachte, wann sich der Name des Elements ändert.`,run:NU_simBau,
-  solution:'Helium: 2 Protonen, 2 Neutronen. Kohlenstoff mit 13 Teilchen: 6 Protonen, 7 Neutronen. Lithium mit 4 Neutronen: 3 Protonen, 4 Neutronen.',
-  wb:{w:['proton','neutron','nukleon'],s:['Das Element ändert sich nur, wenn …','Ein Neutron mehr bedeutet …']},
-  einfach:{text:`${OP('Baue')} die Kerne. Tippe „+ Proton“ oder „+ Neutron“. Oben steht, welches Element du gerade hast.`},
-  hints:['Ändere zuerst nur die roten Teilchen und schau auf den Namen des Elements.','Der Name wechselt nur bei „+ Proton“ oder „− Proton“. Die grauen ändern nur die Zahl aller Teilchen.','Helium hat 2 rote Teilchen. Für 4 Teilchen fehlen dann noch 2 graue.']},
- {type:'mcq',title:'Was legt das Element fest?',q:`Lea: „Ein Kern mit 7 Protonen und 7 Neutronen ist dasselbe Element wie einer mit 6 Protonen und 8 Neutronen. Beide haben 14 Teilchen.“ Was stimmt? Die Zahl der Protonen heißt ${T('protonenzahl')} Z.`,o:[
-   {t:'Nein: Z ist 7 und 6, also Stickstoff und Kohlenstoff.',ok:1,fb:'Genau. Die Protonenzahl Z legt das Element fest. Die Zahl aller Teilchen ist dafür egal.'},
-   {t:'Ja: Gleich viele Teilchen bedeuten dasselbe Element.',fb:'Die Zahl aller Teilchen ist bei beiden 14. Welches Element es ist, hängt aber nur an den Protonen.'},
-   {t:'Nein: Das Element hängt an der Zahl der Neutronen.',fb:'Neutronen sind ungeladen und ändern das Element nicht. Entscheidend ist Z.'},
-   {t:'Ja: Beide sind Stickstoff, weil 7 Neutronen dabei sind.',fb:'Die Neutronen legen das Element nicht fest. Der zweite Kern hat 6 Protonen und ist Kohlenstoff.'}],
-  wb:{w:['protonenzahl','proton','neutron'],s:['Weil Z gleich … ist, handelt es sich um …']},
-  profi:{q:`Lea behauptet, ein Kern mit 7 Protonen und 7 Neutronen gehöre zum selben Element wie ein Kern mit 6 Protonen und 8 Neutronen, da beide 14 Nukleonen haben. Beurteile die Aussage mithilfe der ${T('protonenzahl')} Z.`},
-  hints:['Schau in 📂 nach, welches Element 7 und welches 6 Protonen hat.','Im Baukasten hat sich der Name nur bei den roten Teilchen geändert.','Z = 7 ist Stickstoff, Z = 6 ist Kohlenstoff.']}
+ {type:'info',html:()=>person(`<p>In jedem CO₂-Teilchen steckt ein Kohlenstoffatom. Doch Kohlenstoff ist nicht gleich Kohlenstoff. Dafür schauen wir in den Atomkern.</p>`)+
+   `<div class="merke">Im Kern sitzen zwei Sorten Teilchen: ${T('proton','Protonen')} (rot, positiv) und ${T('neutron','Neutronen')} (hell, ungeladen). Beide zusammen heißen ${T('nukleon','Nukleonen')}.</div>
+   <div class="task"><b>Ziel dieses Levels:</b> Du liest an einem Zeichen ab, was im Kern und in der Hülle steckt.</div>`},
+ {type:'sim',wechsel:'Text → Modell',title:'Der Kernbaukasten',text:`${OP('Baue')} die drei Kerne aus den Aufträgen. Beobachte, wann sich das Element ändert.`,run:KL_simBau,
+  solution:'Kohlenstoff: 6 rote und 6, 7 oder 8 helle Kugeln. Gleich bleibt die Zahl der roten Kugeln.',
+  einfach:{text:'Baue die drei Kerne. Tippe dafür auf die Knöpfe „+ rot“ und „+ hell“.'},
+  wb:{w:['proton','neutron','nukleon'],s:['Das Element ändert sich, wenn …','Gleich bleibt …']},
+  hints:['Starte mit den roten Kugeln. Sie bestimmen das Element.','Kohlenstoff hat 6 rote Kugeln. Den Rest füllst du mit hellen auf.','Für 14 Teilchen: 6 rote und 8 helle Kugeln.']},
+ {type:'info',html:()=>`<p>So schreibt man einen Kern auf: die ${T('nuklidschr')}.</p>${KL_FIG(KL_DREI())}
+   <div class="merke">${KD('{}^{A}_{Z}\\text{X}\\qquad N=A-Z')}<ul style="margin:4px 0 0">
+   <li>Unten: die ${T('protonenzahl')} Z. Sie legt das Element fest.</li>
+   <li>Oben: die ${T('nukleonenzahl')} A, alle Teilchen im Kern. A ist eine Anzahl, keine Masse in Gramm.</li>
+   <li>Die ${T('neutronenzahl')} ist <span style="white-space:nowrap">${K('N=A-Z')}</span>.</li></ul></div>`},
+ {type:'info',html:()=>`${KL_FIG(KL_HUELLE())}<div class="merke"><ul style="margin:0">
+   <li>Gleiches Z, verschieden viele Neutronen: Das sind ${T('isotop','Isotope')}. Jede Kernsorte ist ein ${T('nuklid')}.</li>
+   <li>Ein neutrales Atom hat so viele Elektronen wie Protonen. Isotope haben deshalb dieselbe Hülle. Chemisch verhalten sie sich fast gleich.</li>
+   <li>Hat ein Atom mehr oder weniger Elektronen als Protonen, ist es geladen: ein ${T('ion','Ion')}. Positiv heißt weniger Elektronen, negativ heißt mehr.</li></ul></div>
+   <p class="tip">Fast aller Kohlenstoff ist C-12. C-14 ist sehr selten: etwa 1 von 1 Billion Kohlenstoffatomen.</p>`},
+ {type:'beispiel',title:'So zählt Mara beim Kochsalz',wer:'Mara (Redaktion)',text:`Im Kochsalz steckt Natrium als ${T('ion','Ion')} ${NU_S(23,11,'Na','+')}. Mara zählt alle Teilchen.`,
+  zeilen:[`Protonen: ${K('Z=11')}`,`Neutronen: ${K('N=A-Z=23-11=12')}`,`Elektronen: Das Plus heißt, ein Elektron fehlt: ${K('11-1=')} ___`],
+  luecke:{zeile:2,o:[{t:K('10'),ok:1,fb:'Richtig. Positiv geladen heißt: ein Elektron weniger als Protonen.'},{t:K('12'),fb:'Das Plus bedeutet nicht „ein Elektron mehr“. Es fehlt ein negatives Teilchen.'},
+    {t:K('11'),fb:'So viele hat das neutrale Atom. Na⁺ hat eins abgegeben.'},{t:K('23'),fb:'23 ist A, die Zahl der Teilchen im Kern. Elektronen sitzen in der Hülle.'}]},
+  okfb:'Jetzt zählst du selbst.',
+  hints:['Die Ladung steht oben rechts am Zeichen.','Plus heißt: Es fehlen negative Teilchen.','11 Protonen, ein Elektron weniger.']},
+ {type:'calc',blatt:'P1',title:'Stickstoff in der Luft',text:`Hoch in der Luft entsteht C-14 laufend aus Stickstoff ${NU_S(14,7,'N')}. ${OP('Berechne')} für ein neutrales Stickstoffatom die Zahl der Protonen, Neutronen und Elektronen.`,
+  rows:[{pre:'Protonen:',ans:7,tol:0,u:'',w:80,traps:[[14,'14 ist A, alle Teilchen im Kern. Die Protonen stehen unten: Z.'],[6,'6 Protonen hat Kohlenstoff. Stickstoff hat Z = 7.']]},
+        {pre:'Neutronen:',ans:7,tol:0,u:'',w:80,traps:[[14,'A zählt alle Teilchen, nicht nur die Neutronen. Rechne N = A − Z.'],[21,'Du hast addiert. Es gilt N = A − Z = 14 − 7.'],[8,'8 Neutronen hat C-14. Für Stickstoff gilt 14 − 7.']]},
+        {pre:'Elektronen:',ans:7,tol:0,u:'',w:80,traps:[[14,'Elektronen sitzen in der Hülle. Ein neutrales Atom hat so viele wie Protonen.'],[6,'Neutral heißt: so viele Elektronen wie Protonen, also 7.']]}],
+  after:'Stickstoff-14: 7 Protonen, 7 Neutronen, 7 Elektronen. Es hat dasselbe A wie C-14, ist aber ein anderes Element.',
+  einfach:{text:`Schau auf das Zeichen ${NU_S(14,7,'N')}. Unten steht Z, oben A. ${OP('Berechne')} Protonen, Neutronen und Elektronen. Das Atom ist neutral.`},
+  profi:{text:`${OP('Berechne')} Z, N und die Elektronenzahl des neutralen Nuklids ${NU_S(14,7,'N')}.`},
+  wb:{w:['protonenzahl','nukleonenzahl','neutronenzahl'],s:['Unten steht …, oben steht …','N = A − Z = …']},
+  hints:['Unten steht die Protonenzahl Z, oben die Nukleonenzahl A.','Neutronen: N = A − Z.','Neutral: Elektronen = Protonen.'],
+  twin:{type:'calc',title:'Zwilling: Sauerstoff-18',text:`${OP('Berechne')} Protonen, Neutronen und Elektronen eines neutralen Atoms ${NU_S(18,8,'O')}.`,
+   rows:[{pre:'Protonen:',ans:8,tol:0,u:'',w:80,traps:[[18,'18 ist A. Die Protonen stehen unten.']]},
+         {pre:'Neutronen:',ans:10,tol:0,u:'',w:80,traps:[[18,'Rechne N = A − Z = 18 − 8.'],[26,'Subtrahieren, nicht addieren.']]},
+         {pre:'Elektronen:',ans:8,tol:0,u:'',w:80,traps:[[10,'Elektronen = Protonen beim neutralen Atom.']]}],
+   after:'Sauerstoff-18: 8 Protonen, 10 Neutronen, 8 Elektronen.'}}
 ]},
-/* ===== 2 Level 2 ===== */
-{title:'Level 2: Zahlen am Symbol',blatt:'1',tag:'Lernabschnitt 1',sub:'Nuklidschreibweise und Neutronenzahl',badge:'🔢 Zahlenleser',num:2,hour:H1,short:'Symbol',
- ichkann:['Ich kann die beiden kleinen Zahlen an einem Elementsymbol lesen und erklären.','Ich kann aus diesen Zahlen ausrechnen, wie viele ungeladene Teilchen im Kern sind.'],
- halt:{frage:'Lea meint: „Für das Poster reicht das Symbol U. Wozu noch zwei Zahlen?“ Welche Angaben braucht eine gute Legende, und welche sind eigentlich doppelt?',
-   impulse:['Kann man aus dem Symbol U allein ablesen, wie viele Neutronen der Kern hat?','Welche Zahl verrät das Symbol schon, welche nicht?','Was braucht ein Museumsbesucher, der keinen Physikunterricht hatte?'],
-   starters:['Ich finde, die untere Zahl','Ohne die obere Zahl','Für Besucher ist wichtig, dass'],
-   bonus:{type:'mcq',title:'Bonus: Gleiche obere Zahl',q:`${NU_S(14,6,'C')} und ${NU_S(14,7,'N')} haben dieselbe obere Zahl. Was folgt daraus?`,o:[
-     {t:'Verschiedene Elemente mit 8 und 7 Neutronen.',ok:1,fb:'Genau. Gleiches A heißt nicht gleiches Element. Z ist 6 und 7.'},
-     {t:'Dasselbe Element, weil A gleich ist.',fb:'Das Element hängt an Z, nicht an A. Z ist hier 6 und 7.'},
-     {t:'Verschiedene Elemente mit gleich vielen Neutronen.',fb:'Rechne nach: 14 − 6 = 8 und 14 − 7 = 7.'},
-     {t:'Dasselbe Element mit 14 Neutronen.',fb:'14 ist die Zahl aller Nukleonen, nicht die der Neutronen.'}],
-     hints:['Vergleiche die unteren Zahlen.','Das Element hängt an Z.','N = A − Z für beide.']}},
+/* ===== 2 Partneraufgabe ===== */
+{title:'Partneraufgabe: Lithium im Handy-Akku',blatt:'1',tag:'Lernabschnitt 1 · zu zweit oder zu dritt',sub:'Ein geladenes Atom im Team bestimmen',badge:'🤝 Teamarbeit',hour:H1,short:'Akku',
+ ichkann:['Ich kann im Team die Teilchen eines geladenen Lithiumatoms bestimmen.','Ich kann mit meinem Team Ergebnisse zusammentragen und prüfen.'],
+ partner:{rollen:{A:{name:'Kernmodell',text:'Du hast das Kernmodell des Lithiums.'},B:{name:'Akku-Datenblatt',text:'Du hast das Datenblatt zum Akku.'},C:{name:'Kontrolle',text:'Du hast die Kontrollregel und die zweite Lithiumsorte.'}}},
  steps:[
- {type:'info',html:()=>person(`<p>Jetzt kommt die Schreibweise aus Leas Buch. Eine Atomsorte mit fester Zahl an Protonen und Neutronen heißt ${T('nuklid')}. Man schreibt sie in der ${T('nuklidschr')}:</p>`)+
-   `${KD('{}^{A}_{Z}\\text{X}')}<div class="merke"><ul><li>Oben steht die ${T('nukleonenzahl')} A: alle Teilchen im Kern.</li><li>Unten steht die Protonenzahl Z.</li><li>X ist das Elementsymbol, zum Beispiel U für Uran.</li><li>Die ${T('neutronenzahl')} N steht nicht da. Du rechnest sie aus: ${K('N=A-Z')}.</li></ul></div>
-   <div class="task"><b>Ziel dieses Levels:</b> Du liest die Zahlen am Symbol und berechnest die Neutronen.</div>`,
-  profi:{html:()=>person(`<p>Ein ${T('nuklid')} ist durch Protonenzahl und Nukleonenzahl festgelegt. Es wird in der ${T('nuklidschr')} angegeben:</p>`)+`${KD('{}^{A}_{Z}\\text{X}')}<div class="merke"><ul><li>${T('nukleonenzahl')} A oben links, Protonenzahl Z unten links.</li><li>${T('neutronenzahl')}: ${K('N=A-Z')}.</li></ul></div>`}},
- {type:'place',wechsel:'Symbol → Text',title:'Die Legende für U-235',text:`${OP('Ordne zu')}: Was bedeutet jede Nummer am Symbol aus Leas Poster?`,svg:()=>NU_SYMFIG(),
-  slots:['Nukleonenzahl A','Protonenzahl Z','Elementsymbol'],labels:['Nukleonenzahl A','Protonenzahl Z','Elementsymbol','Neutronenzahl N','Masse in Gramm'],
-  fb:{'Nukleonenzahl A':'Die obere Zahl, Nummer 1, zählt alle Teilchen im Kern.','Protonenzahl Z':'Die untere Zahl, Nummer 2, zählt die Protonen.','Elementsymbol':'Der große Buchstabe, Nummer 3, nennt das Element.','Neutronenzahl N':'N steht nicht am Symbol. Du rechnest es aus A und Z aus.','Masse in Gramm':'Am Symbol steht keine Masse. Die obere Zahl ist eine Anzahl von Teilchen.'},
-  okfb:'Das ist die Legende zur Nuklidschreibweise. Sie kommt später in eure Erklärgrafik.',wb:{w:['nukleonenzahl','protonenzahl','nuklidschr'],s:['Die obere Zahl gibt an, …','Die untere Zahl gibt an, …']},
-  hints:['Oben steht die größere Zahl, unten die kleinere.','Die untere Zahl kennst du aus dem Comic: Z = 92.','Nummer 1 zählt alle Teilchen im Kern, Nummer 2 nur die Protonen.']},
- {type:'beispiel',title:'So liest Noah das Eisen',wer:'Noah (Projektleitung)',text:`Noah berechnet die Neutronenzahl von ${NU_S(56,26,'Fe')} für ein anderes Poster.`,
-  zeilen:[`Oben steht ${K('A=56')}, unten ${K('Z=26')}.`,K('N=A-Z'),`${K('N=56-26=')} ___`],
-  luecke:{zeile:2,o:[{t:'30',ok:1,fb:'Richtig: 56 Nukleonen minus 26 Protonen ergibt 30 Neutronen.'},{t:'82',fb:'Hier wurde addiert. Die Neutronen sind ein Teil von A, deshalb wird subtrahiert.'},{t:'56',fb:'56 sind alle Nukleonen. Die Protonen müssen noch abgezogen werden.'},{t:'26',fb:'26 ist die Zahl der Protonen, nicht die der Neutronen.'}]},
-  okfb:'Genau so rechnest du jetzt selbst.',
-  hints:['A ist die obere, Z die untere Zahl.','N = A − Z.','56 − 26.']},
- {type:'calc',title:'Neutronen zählen',text:`${OP('Berechne')} mit ${K('N=A-Z')} die ${T('neutronenzahl')} von ${NU_S(208,82,'Pb')} (Blei) und ${NU_S(23,11,'Na')} (Natrium).`,
-  data:()=>NU_FORM1(),
-  rows:[{pre:`${NU_S(208,82,'Pb')}: ${K('N=')}`,ans:126,tol:0,u:'',w:90,traps:[[290,'Du hast A und Z addiert. Neutronen sind ein Teil von A: subtrahieren.'],[208,'208 sind alle Nukleonen. Ziehe die 82 Protonen ab.'],[82,'82 ist die Protonenzahl Z.']]},
-        {pre:`${NU_S(23,11,'Na')}: ${K('N=')}`,ans:12,tol:0,u:'',w:90,traps:[[34,'Du hast addiert. N = A − Z.'],[23,'23 ist A, die Zahl aller Nukleonen.'],[11,'11 ist Z, die Zahl der Protonen.']]}],
-  after:`Blei: ${K('208-82=126')} Neutronen. Natrium: ${K('23-11=12')} Neutronen.`,
-  wb:{w:['nukleonenzahl','protonenzahl','neutronenzahl'],s:['Ich ziehe von A … ab, weil …']},
-  einfach:{text:`${OP('Berechne')} die Zahl der Neutronen. Rechne obere Zahl minus untere Zahl: ${K('N=A-Z')}.`},
-  profi:{text:`${OP('Berechne')} die ${T('neutronenzahl','Neutronenzahlen')} der Nuklide ${NU_S(208,82,'Pb')} und ${NU_S(23,11,'Na')}.`},
-  hints:['Lies bei jedem Symbol A oben und Z unten ab.','Die Neutronen sind die Nukleonen ohne die Protonen.','Blei: 208 − 82. Natrium: 23 − 11.'],
-  twin:{type:'calc',title:'Zwilling: Gold und Lithium',text:`${OP('Berechne')} die Neutronenzahl von ${NU_S(197,79,'Au')} und ${NU_S(7,3,'Li')}.`,
-   rows:[{pre:`${NU_S(197,79,'Au')}: ${K('N=')}`,ans:118,tol:0,u:'',w:90,traps:[[276,'Subtrahieren, nicht addieren.'],[197,'Das ist A.']]},
-         {pre:`${NU_S(7,3,'Li')}: ${K('N=')}`,ans:4,tol:0,u:'',w:90,traps:[[10,'Subtrahieren, nicht addieren.'],[3,'Das ist Z.']]}],
-   after:'Gold: 197 − 79 = 118. Lithium: 7 − 3 = 4.'}}
+ {type:'info',html:()=>person(`<p>Für eine Grafik zum Handy-Akku brauche ich drei Zahlen zum Lithium. Das Kernmodell, das Datenblatt und die Kontrolle liegen bei verschiedenen Personen. Das schafft ihr nur gemeinsam.</p>`)+
+   `<div class="merke spiel"><b>So funktioniert die Partneraufgabe:</b> Erst löst jede Person ihren eigenen Teil. Dann zeigt dein Gerät einen <b>Teilcode</b>, den du deinem Team sagst. Mit den Codes aller öffnet sich die gemeinsame Aufgabe. Zu zweit übernimmt das Akku-Datenblatt die Karte der Kontrolle mit. Am Ende gibt es bis zu <b>15 ⭐ Teambonus</b>.</div>`},
+ {type:'team',title:'Drei Zahlen für den Akku',text:'Bestimmt gemeinsam die Zahlen für die Grafik zum Lithium im Akku.',
+  A:{info:()=>`<p>Dein Kernmodell: der Kern eines Lithiumatoms aus dem Akku (Lithium-7).</p>${KL_FIG(NU_KERN(3,4,{h:220,r:22}))}<p class="tip">Das Datenblatt hat B, die Kontrolle hat C.</p>`,
+     teil:{type:'calc',title:'Kugeln zählen',text:`${OP('Lies ab')}, wie viele Protonen und Neutronen dein Kernmodell zeigt.`,
+       rows:[{pre:'Protonen:',ans:3,tol:0,u:'',w:80,traps:[[7,'Das sind alle Kugeln. Zähle nur die roten.'],[4,'Die hellen Kugeln sind Neutronen. Protonen sind rot.']]},
+             {pre:'Neutronen:',ans:4,tol:0,u:'',w:80,traps:[[7,'Das sind alle Kugeln. Zähle nur die hellen.'],[3,'Die roten Kugeln sind Protonen. Neutronen sind hell.']]}]}},
+  B:{info:()=>`<div class="merke"><b>Datenblatt Akku:</b> Beim Laden und Entladen wandern Lithium-Ionen ${K('\\text{Li}^{+}')} zwischen den beiden Polen. Jedes Ion hat ein Elektron abgegeben.</div><p class="tip">Das Kernmodell hat A, die Kontrolle hat C.</p>`,
+     teil:{type:'mcq',title:'Welche Ladung?',q:'Ein neutrales Atom gibt ein Elektron ab. Welche Ladung hat es danach?',o:[
+       {t:'+1, weil jetzt ein Minus fehlt.',ok:1,fb:'Genau. Die Protonen sind jetzt in der Überzahl.'},
+       {t:'−1, weil ein Teilchen weg ist.',fb:'Weg ist ein negatives Teilchen. Übrig bleibt mehr Plus als Minus.'},
+       {t:'0, weil der Kern gleich bleibt.',fb:'Der Kern bleibt gleich, die Hülle nicht. Es fehlt ein Minus.'},
+       {t:'+2, weil zwei Teilchen fehlen.',fb:'Es fehlt nur ein Elektron. Die Ladung ist +1.'}]}},
+  C:{info:()=>`<p>Im natürlichen Lithium steckt neben Lithium-7 auch etwas ${NU_S(6,3,'Li')} (Lithium-6).</p><div class="merke"><b>Kontrollregel:</b> Protonen − Elektronen = Ladung. Beim ${K('\\text{Li}^{+}')} muss +1 herauskommen.</div><p class="tip">Das Kernmodell hat A, das Datenblatt hat B.</p>`,
+     teil:{type:'mcq',title:'Andere Sorte, andere Chemie?',q:'Verhält sich Lithium-6 im Akku chemisch anders als Lithium-7?',o:[
+       {t:'Kaum, beide haben dieselbe Hülle.',ok:1,fb:'Richtig. Beide haben 3 Elektronen. Die Hülle bestimmt die Chemie.'},
+       {t:'Ja, weil der Kern leichter ist.',fb:'Der Kern ist etwas leichter. Die Chemie hängt aber an der Hülle.'},
+       {t:'Ja, es ist ein anderes Element.',fb:'Beide haben Z = 3. Es ist dasselbe Element.'},
+       {t:'Kaum, weil Neutronen geladen sind.',fb:'Neutronen sind ungeladen. Der Grund ist die gleiche Hülle.'}]}},
+  gemeinsam:{type:'calc',wechsel:'Modell → Zahl',title:'Das Datenblatt ergänzen',text:`${OP('Bestimmt')} gemeinsam die drei Zahlen. Prüft die Elektronen mit der Kontrollregel.`,
+    rows:[{pre:'Nukleonenzahl A von Lithium-7:',ans:7,tol:0,u:'',w:80,traps:[[3,'3 ist Z. A zählt alle Kugeln: 3 + 4.'],[4,'Das sind nur die Neutronen. A zählt alle Kugeln.']]},
+          {pre:`Elektronen eines Li⁺:`,ans:2,tol:0,u:'',w:80,traps:[[3,'So viele hat das neutrale Atom. Li⁺ hat ein Elektron abgegeben.'],[4,'Plus heißt ein Elektron weniger, nicht mehr.']]},
+          {pre:'Neutronen von Lithium-6:',ans:3,tol:0,u:'',w:80,traps:[[6,'6 ist A. Rechne N = A − Z = 6 − 3.'],[4,'4 Neutronen hat Lithium-7. Lithium-6 hat eins weniger.'],[9,'Subtrahieren, nicht addieren.']]}],
+    after:`Lithium-7: A = 7. ${K('\\text{Li}^{+}')}: 3 − 1 = 2 Elektronen, Kontrolle 3 − 2 = +1. Lithium-6: N = 6 − 3 = 3. Lithium-6 und Lithium-7 sind Isotope.`,
+    einfach:{text:'Tragt eure Karten zusammen. A zählt alle Kugeln. Li⁺ hat ein Elektron weniger. Für Lithium-6 rechnet ihr N = A − Z.'}},
+  hints:['Das Kernmodell liefert die Kugeln, das Datenblatt die Ladung, die Kontrolle die zweite Sorte.','A = Protonen + Neutronen. Li⁺ hat ein Elektron abgegeben.','A = 3 + 4. Elektronen: 3 − 1. Lithium-6: N = 6 − 3.']}
 ]},
-/* ===== 3 Gegner 1 ===== */
-{title:'Gegner 1: Die Fachberatung',tag:'Aufgabenblock 1',sub:'Angaben auf dem Poster prüfen',badge:'🔎 Fachberatung überzeugt',hour:H1,short:'Fachberatung',rankUp:'Junior-Designer',
- boss:{name:'Dr. Ilka Sommer',role:'Fachberatung Museum: „Auf mein Poster kommt nur, was stimmt!“',ava:'🔎',bar:'Skepsis',win:'Dr. Sommer ist überzeugt!'},
+/* ===== 3 Prüfauftrag (letzte Aufgabe = Faktencheck) ===== */
+{title:'Prüfauftrag: Der Faktencheck',tag:'Aufgabenblock 1',sub:'Die Vulkan-Behauptung prüfen',badge:'📋 Faktencheck geprüft',hour:H1,short:'Faktencheck',rankUp:'Anwenden',
+ boss:{name:'Jonas Weber',role:'Schlussredaktion',ava:'🧐',bar:'Offene Punkte',win:'Der Faktencheck ist geprüft und kann erscheinen.'},
  steps:[
- {type:'info',html:()=>person(`<p>Ihr wollt Kernangaben auf unser Poster schreiben? Erst prüfe ich, ob ihr sie wirklich lesen könnt. Drei Aufgaben. Überzeugt mich!</p>`,NU_BOSS1)+
-   `<div class="merke"><b>So funktioniert ein Gegner:</b> Jede gelöste Aufgabe senkt die Skepsis. Du wählst selbst, womit du anfängst. Beim ersten Versuch gibt es bis zu 15 ⭐ pro Aufgabe, nach Fehlern weniger. Hilfen sind immer frei und kosten keine Sterne, auch der 🔁 Rückblick auf die passende Level-Aufgabe. Im Shop gibt es für deine Sterne Quiz-Joker: 50:50 für 10 ⭐ und +15 s für 5 ⭐.</div>`},
- {type:'decide',blatt:'G1',title:'Drei Poster-Kärtchen',text:`Auf dem Poster-Entwurf stehen drei Kärtchen. ${OP('Beurteile')} jedes Kärtchen mit ${K('N=A-Z')} und der Tabelle in 📂.`,
-  actions:['Kärtchen stimmt','A und Z vertauscht','Neutronen falsch'],
-  cards:[{title:`${NU_S(16,8,'O')}: 8 Protonen, 8 Neutronen`,ans:0,fb:['','Z = 8 steht unten, A = 16 oben. Das ist richtig herum.','16 − 8 = 8. Die Neutronen stimmen.'],okfb:'Sauerstoff hat Z = 8, und 16 − 8 = 8 Neutronen.'},
-         {title:`${NU_S(12,24,'Mg')}: 24 Protonen, 12 Neutronen`,ans:1,fb:['Magnesium hat Z = 12. Hier steht 24 unten.','','Prüfe zuerst, ob oben und unten richtig stehen. Unten muss Z stehen.'],okfb:`Magnesium hat Z = 12. Richtig ist ${NU_S(24,12,'Mg')} mit 12 Protonen und 12 Neutronen.`},
-         {title:`${NU_S(39,19,'K')}: 19 Protonen, 39 Neutronen`,ans:2,fb:['Die Protonen stimmen, aber 39 ist A, nicht N.','A steht oben, Z unten. Das passt. Der Fehler steckt woanders.',''],okfb:'39 ist die Zahl aller Nukleonen. Neutronen: 39 − 19 = 20.'}],
-  hints:['Prüfe bei jedem Kärtchen zuerst: Steht unten die Protonenzahl aus der Tabelle?','Dann rechne N = A − Z und vergleiche mit dem Kärtchen.','Magnesium hat Z = 12, Kalium Z = 19.'],recap:[2,1]},
- {type:'calc',title:'Vom Steckbrief zum Symbol',text:`Ein Kupferkern hat 29 Protonen und 34 Neutronen. ${OP('Bestimme')} die beiden Zahlen für die ${T('nuklidschr')}.`,
-  data:()=>`<p>Kupfer (Cu): 29 Protonen, 34 Neutronen</p>${NU_FORM1()}`,
-  rows:[{pre:'unten: Z =',ans:29,tol:0,u:'',w:90,traps:[[34,'Unten steht die Zahl der Protonen, nicht der Neutronen.'],[63,'63 ist die Zahl aller Nukleonen. Sie steht oben.']]},
-        {pre:'oben: A =',ans:63,tol:0,u:'',w:90,traps:[[5,'A ist die Summe aus Protonen und Neutronen, nicht die Differenz.'],[34,'34 sind nur die Neutronen. Die Protonen gehören zu A dazu.'],[29,'29 ist Z.']]}],
-  after:`${NU_S(63,29,'Cu')}: unten 29 Protonen, oben ${K('29+34=63')} Nukleonen.`,
-  einfach:{text:`Ein Kupferkern hat 29 Protonen und 34 Neutronen. ${OP('Bestimme')} die untere Zahl (Protonen) und die obere Zahl (alle Teilchen).`},
-  hints:['Unten steht Z, oben A.','A zählt alle Nukleonen: Protonen plus Neutronen.','Z = 29, A = 29 + 34.'],recap:[2,3],
-  twin:{type:'calc',title:'Zwilling: Zink',text:`Ein Zinkkern hat 30 Protonen und 34 Neutronen. ${OP('Bestimme')} Z und A.`,
-   rows:[{pre:'unten: Z =',ans:30,tol:0,u:'',w:90,traps:[[34,'Unten stehen die Protonen.']]},{pre:'oben: A =',ans:64,tol:0,u:'',w:90,traps:[[4,'Addieren, nicht subtrahieren.'],[34,'Die Protonen fehlen.']]}],
-   after:'Zink: Z = 30, A = 64.'}},
- {type:'mcq',title:'238 Gramm?',q:'Im Begleittext zum Poster steht: „Ein Atom U-238 wiegt 238 Gramm.“ Was schreibt Dr. Sommer an den Rand?',o:[
-   {t:'Falsch: 238 ist die Zahl der Nukleonen im Kern.',ok:1,fb:'Genau. A ist eine Anzahl von Teilchen, keine Masse. Ein einzelnes Atom ist winzig leicht.'},
-   {t:'Richtig: Die obere Zahl gibt die Masse in Gramm an.',fb:'Die obere Zahl zählt Teilchen. Ein einzelnes Atom wiegt viel, viel weniger als ein Gramm.'},
-   {t:'Falsch: 238 ist die Masse in Kilogramm.',fb:'Auch das ist eine Masse. Die obere Zahl ist aber eine Anzahl.'},
-   {t:'Falsch: 238 ist die Zahl der Neutronen im Kern.',fb:'Neutronen sind nur ein Teil davon: 238 − 92 = 146.'}],
-  hints:['Was zählt die obere Zahl?','A steht für die Nukleonenzahl.','Eine Zahl von Teilchen hat keine Einheit wie Gramm.'],recap:[2,1]},
- {type:'mcq',bonus:1,art:'gegenfrage',title:'Was ändert sich, wenn …?',q:`Was ändert sich am Symbol ${NU_S(14,6,'C')}, wenn der Kern ein Proton mehr bekommt und die Neutronen gleich bleiben?`,o:[
-   {t:`Ein anderes Element: ${NU_S(15,7,'N')}`,ok:1,fb:'Stark. Z steigt auf 7, also Stickstoff. A steigt auch um 1.'},
-   {t:`Dasselbe Element: ${NU_S(15,6,'C')}`,fb:'Ein Proton mehr ändert Z. Unten muss 7 stehen, und das ist ein anderes Element.'},
-   {t:`Ein anderes Element: ${NU_S(14,7,'N')}`,fb:'Z stimmt, aber A muss auch steigen. Ein Teilchen mehr im Kern: 15.'},
-   {t:`Ein geladenes Teilchen: ${K('{}^{14}_{6}\\text{C}^{+}')}`,fb:'Die Ladung eines Atoms hängt an den Elektronen. Ein Proton mehr ändert das Element.'}],
-  hints:['Welche Zahl ändert sich, wenn ein Proton dazukommt?','Z und A steigen beide um 1.','Z = 7 ist Stickstoff.']}
+ {type:'info',html:()=>person(`<p>Bevor der Faktencheck erscheint, prüfe ich ihn. Es gibt drei Aufgaben und eure Abstimmung. Die Reihenfolge wählt ihr.</p>`,KL_BOSS)+
+   `<div class="merke spiel"><b>So funktioniert der Prüfauftrag:</b> Jede gelöste Aufgabe schließt einen offenen Punkt. Beim ersten Versuch gibt es bis zu 15 ⭐, nach Fehlern weniger. Hilfen sind frei und kosten nichts. Der „🔁 Rückblick“ zeigt die passende Aufgabe aus dem Level. Die Behauptung und das Periodensystem findest du unter 📂. Im Quiz kannst du Sterne für Joker ausgeben: 50:50 für 10 ⭐, 15 Sekunden mehr für 5 ⭐.</div>`},
+ {type:'decide',blatt:'G1',title:'Drei Kommentare',text:`Unter dem Video antworten drei Personen. ${OP('Beurteile')} jeden Kommentar.`,
+  actions:['Stimmt','Stimmt nicht'],
+  cards:[{title:'„C-14 ist ein anderes Element als C-12, weil sein Kern schwerer ist.“',ans:1,fb:['Beide haben 6 Protonen. Das Element hängt nur an Z, nicht am Gewicht.',''],okfb:'Richtig: Beide haben Z = 6. Es sind Isotope von Kohlenstoff.'},
+         {title:'„Ein Atom C-14 wiegt 14 Gramm.“',ans:1,fb:['A = 14 ist eine Anzahl: 14 Teilchen im Kern. Ein einzelnes Atom ist winzig leicht.',''],okfb:'Richtig: A zählt Teilchen. Es ist keine Masse in Gramm.'},
+         {title:'„CO₂ mit C-14 verhält sich chemisch fast genauso wie CO₂ mit C-12.“',ans:0,fb:['','Beide Kohlenstoffatome haben 6 Elektronen. Die Hülle bestimmt die Chemie.'],okfb:'Richtig: gleiche Hülle, fast gleiche Chemie. Deshalb landet C-14 genauso im CO₂ und in Pflanzen.'}],
+  einfach:{text:`Drei Personen schreiben unter das Video. ${OP('Beurteile')} jeden Satz: Stimmt er oder nicht?`},
+  wb:{w:['isotop','protonenzahl','nukleonenzahl'],s:['Das stimmt nicht, weil …']},
+  hints:['Was legt das Element fest: Z oder A?','A ist eine Anzahl von Teilchen.','Die Chemie hängt an der Hülle, also an den Elektronen.'],recap:[1,1]},
+ {type:'mcq',bonus:1,art:'transfer',title:'Transfer: Das Uran-Poster',text:'Lea schreibt auf ein Poster bei Uran „U-235“. Noah sagt: „Bei mir steht U-238.“ In beiden Büchern steht Z = 92.',q:'Wer hat recht?',o:[
+   {t:'Beide: zwei Isotope von Uran mit 143 und 146 Neutronen.',ok:1,fb:'Genau. Gleiches Z = 92, verschiedene Neutronenzahl: 235 − 92 = 143 und 238 − 92 = 146.'},
+   {t:'Nur Noah: Uran hat immer 238 Teilchen, 235 ist ein Druckfehler.',fb:'Es gibt beide Sorten. Uran hat mehrere Isotope.'},
+   {t:'Keiner: Mit verschiedenem A sind es zwei verschiedene Elemente.',fb:'Das Element hängt an Z. Beide haben Z = 92.'},
+   {t:'Nur Lea: Die kleinere Zahl gehört zum eigentlichen Uran.',fb:'Beide Sorten sind Uran. Keine ist „eigentlicher“ als die andere.'}],
+  hints:['Vergleiche Z: Ist es dasselbe Element?','Neutronen: N = A − Z.','235 − 92 und 238 − 92.']},
+ {type:'cloze',wechsel:'Graph → Text',title:'Der Beleg aus der Luft',pre:()=>KL_FIG(KL_SKIZZE()),
+  text:`Kohle, Öl und Gas sind Millionen Jahre alt. C-14 verschwindet mit der Zeit. Das rechnest du in Etappe 12. ${OP('Ergänze')} den Beleg mit der Skizze.`,parts:[
+   ['Kohle, Öl und Gas enthalten ',['praktisch kein','besonders viel','genauso viel'],0,' C-14. '],
+   ['Je mehr Kohlenstoff Menschen daraus verbrennen, desto ',['kleiner','größer','gleichmäßiger'],0,' wird der C-14-Anteil im CO₂ der Luft. '],
+   ['Das zusätzliche CO₂ enthält also vor allem ',['sehr alten','ganz frischen','neu gebildeten'],0,' Kohlenstoff.']],
+  okfb:'Genau das zeigen Messungen: Der C-14-Anteil im CO₂ der Luft sinkt, seit viel Kohle, Öl und Gas verbrannt werden.',
+  einfach:{text:`Kohle, Öl und Gas sind Millionen Jahre alt. Darin ist das C-14 fast ganz verschwunden. ${OP('Ergänze')} die Sätze. Schau dafür auf die Kurve.`},
+  profi:{text:`Fossile Brennstoffe sind Millionen Jahre alt, ihr C-14 ist praktisch verschwunden. ${OP('Ergänze')} den Beleg mit der Modellskizze.`},
+  hints:['Millionen Jahre sind sehr lang. Was bleibt da vom C-14?','Lies die Kurve von links nach rechts.','Kohlenstoff ohne C-14 verdünnt das C-14 in der Luft.']},
+ {type:'mcq',bonus:1,art:'gegenfrage',title:'Gegenfrage: Und die Vulkane?',text:'Auch Kohlenstoff aus Vulkanen stammt aus großer Tiefe und ist sehr alt. Er enthält ebenfalls praktisch kein C-14.',q:'Was folgt daraus für deinen Beleg?',o:[
+   {t:'C-14 zeigt nur alten Kohlenstoff. Erst die Menge schließt Vulkane aus.',ok:1,fb:'Genau. Vulkane setzen deutlich weniger CO₂ frei als der Mensch. Erst beide Angaben zusammen sind ein starker Beleg.'},
+   {t:'Der Beleg ist wertlos, also könnte die Behauptung über Vulkane doch stimmen.',fb:'Der C-14-Beleg bleibt richtig. Er braucht nur eine zweite Angabe: die Menge.'},
+   {t:'Vulkane sind ausgeschlossen, weil ihr CO₂ sehr viel C-14 enthält.',fb:'Der Text sagt das Gegenteil: Vulkan-CO₂ hat praktisch kein C-14.'},
+   {t:'C-14 beweist allein, dass das CO₂ aus Kohle, Öl und Gas stammt.',fb:'Vulkan-CO₂ hat auch kaum C-14. Allein trennt C-14 die beiden Quellen nicht.'}],
+  hints:['Was haben Vulkan-CO₂ und Kohle gemeinsam?','C-14 sagt etwas über das Alter, nicht über die Quelle.','Welche zweite Angabe unterscheidet Vulkane vom Menschen?']},
+ {type:'vote',id:'m1',phase:'nach',title:'Abstimmung nachher: das Urteil',q:'„Das zusätzliche CO₂ in der Luft kommt aus Vulkanen.“ Stimmt das?',o:['Stimmt','Stimmt teilweise','Stimmt nicht','Weiß ich nicht'],ok:2,
+  fix:'Die Behauptung stimmt nicht. Kohle, Öl und Gas enthalten praktisch kein C-14. Seit viel davon verbrannt wird, sinkt der C-14-Anteil im CO₂ der Luft. Vulkane setzen zwar CO₂ frei, aber deutlich weniger als der Mensch. Das zusätzliche CO₂ stammt vor allem aus der Verbrennung von Kohle, Öl und Gas.'},
+ {type:'write',title:'Faktencheck: Richtig ist …',text:`${OP('Formuliere')} für den Faktencheck in einem Satz, was richtig ist. Nenne darin die Hauptquelle des zusätzlichen CO₂.`,save:'richtig',min:30,
+  keys:['kohle','öl','gas','fossil','verbrenn'],placeholder:'Richtig ist: …',
+  example:'Das zusätzliche CO₂ stammt vor allem aus der Verbrennung von Kohle, Öl und Gas, nicht aus Vulkanen.',
+  okfb:'Dein Satz steht im Faktencheck. Übertrage ihn auf das Lernblatt.',missfb:'Nenne die Hauptquelle: Woher stammt der Kohlenstoff ohne C-14 in so großer Menge?',
+  starters:['Das zusätzliche CO₂ stammt vor allem aus','Richtig ist:','Vulkane setzen'],
+  wb:{w:['isotop'],s:['Das zusätzliche CO₂ stammt vor allem aus …','Vulkane setzen …']},
+  einfach:{text:`${OP('Formuliere')} einen Satz: Woher kommt das zusätzliche CO₂ wirklich?`},
+  hints:['Denk an die Kurve: Kohlenstoff ohne C-14 kommt dazu.','Woraus stammt dieser alte Kohlenstoff in großer Menge?','Beginne mit „Das zusätzliche CO₂ stammt vor allem aus …“.']}
 ]},
-/* ===== 4 Level 3 ===== */
-{title:'Level 3: Gleiches Element?',blatt:'2',tag:'Lernabschnitt 2',sub:'Isotope und Ionen',badge:'🔀 Sortenprofi',num:3,hour:H1,short:'Isotope',
- ichkann:['Ich kann erkennen, ob zwei Atome zum selben Element gehören, obwohl ihre Kerne verschieden schwer sind.','Ich kann sagen, wie viele Elektronen ein neutrales oder geladenes Atom hat.','Ich kann für ein geladenes Atom alle Teilchen in Kern und Hülle zählen.'],
- steps:[
- {type:'info',html:()=>person(`<p>Willkommen zurück, ${nm()}! In Leas Buch steht nicht nur Uran doppelt. Es gibt auch drei Sorten Kohlenstoff: ${NU_S(12,6,'C')}, ${NU_S(13,6,'C')} und ${NU_S(14,6,'C')}.</p>`)+
-   `<div class="merke">Atome desselben Elements, also mit gleicher Protonenzahl, aber mit verschieden vielen Neutronen, heißen ${T('isotop','Isotope')}. Weil ihre Elektronenhülle gleich ist, verhalten sie sich chemisch fast gleich.</div>
-   <div class="task"><b>Ziel dieses Lernabschnitts:</b> Du erkennst Isotope und zählst die Elektronen eines Atoms.</div>`,
-  einfach:{html:()=>person(`<p>Es gibt drei Sorten Kohlenstoff: ${NU_S(12,6,'C')}, ${NU_S(13,6,'C')} und ${NU_S(14,6,'C')}.</p>`)+`<div class="merke">Gleiche Zahl unten, verschiedene Zahl oben: Das sind ${T('isotop','Isotope')}. Sie sind dasselbe Element, haben aber verschieden viele Neutronen.</div>`}},
- {type:'decide',wechsel:'Text → Symbol',title:'Gleich oder verschieden?',text:`${OP('Ordne')} jedes Paar ein. Rechne bei Bedarf Protonen und Neutronen aus.`,
-  actions:['Isotope desselben Elements','verschiedene Elemente','dasselbe Nuklid'],
-  cards:[{title:`${NU_S(12,6,'C')} und ${NU_S(14,6,'C')}`,ans:0,fb:['','Beide haben Z = 6. Das ist dasselbe Element.','A ist verschieden: 12 und 14. Es sind zwei verschiedene Nuklide.'],okfb:'Z = 6 bei beiden, Neutronen 6 und 8: Isotope.'},
-         {title:`${NU_S(14,6,'C')} und ${NU_S(14,7,'N')}`,ans:1,fb:['Isotope brauchen dieselbe Protonenzahl. Hier ist Z = 6 und Z = 7.','','A ist gleich, aber Z nicht. Damit ist es nicht dasselbe Nuklid.'],okfb:'Gleiches A, aber Z = 6 und Z = 7: Kohlenstoff und Stickstoff.'},
-         {title:`Kern mit 8 Protonen und 8 Neutronen und ${NU_S(16,8,'O')}`,ans:2,fb:['Rechne nach: 8 + 8 = 16 und Z = 8. Beide Zahlen stimmen überein.','8 Protonen ist Sauerstoff, genau wie das Symbol.',''],okfb:'8 Protonen und 16 Nukleonen: genau das Nuklid O-16.'}],
-  wb:{w:['isotop','protonenzahl','neutronenzahl','nuklid'],s:['Beide Atome sind Isotope, weil …','Es sind verschiedene Elemente, weil …']},
-  profi:{text:`${OP('Ordne')} jedes Paar ein: ${T('isotop','Isotope')} (gleiches Z, verschiedenes N), verschiedene Elemente (verschiedenes Z) oder dasselbe ${T('nuklid')} (gleiches Z und A).`},
-  hints:['Vergleiche zuerst die unteren Zahlen.','Gleiches Z heißt gleiches Element. Dann vergleiche A.','Beim dritten Paar: Aus 8 Protonen und 8 Neutronen wird Z = 8 und A = 16.']},
- {type:'sim',title:'Die Ladungswaage',text:`${OP('Stelle')} mit dem Regler die Elektronen eines Natriumatoms ein. Zuerst das neutrale Atom, dann das Natrium aus dem Kochsalz, das ein Elektron abgegeben hat.`,run:NU_simLadung,
-  solution:'Neutral: 11 Elektronen. Natrium im Kochsalz: 10 Elektronen, Ladung +1, Na⁺.',
-  wb:{w:['proton','Elektron','Ladung'],s:['Das Atom ist neutral, weil …','Fehlt ein Elektron, dann …']},
-  einfach:{text:`${OP('Stelle')} die Elektronen ein. Erst so viele wie Protonen. Dann eins weniger.`},
-  hints:['Im Kern sitzen 11 Protonen. Wie viele Elektronen gleichen das aus?','Neutral: gleich viele Elektronen wie Protonen. Abgeben heißt: eins weniger.','Erst 11 einstellen, dann 10.']},
- {type:'beispiel',title:'So zählt Noah beim Magnesium',wer:'Noah (Projektleitung)',text:`Noah bestimmt, wie viele Elektronen ein ${K('\\text{Mg}^{2+}')}-${T('ion','Ion')} hat.`,
-  zeilen:[`Mg: ${K('Z=12')}, also 12 Protonen.`,'Ladung 2+: Es fehlen 2 Elektronen.',`Elektronen: ${K('12-2=')} ___`],
-  luecke:{zeile:2,o:[{t:'10',ok:1,fb:'Richtig: 12 Protonen, 2 Elektronen weniger, also 10.'},{t:'14',fb:'Ein positives Ion hat weniger Elektronen als Protonen, nicht mehr.'},{t:'12',fb:'12 Elektronen hätte das neutrale Atom.'},{t:'2',fb:'2 ist nur die Zahl der fehlenden Elektronen.'}]},
-  okfb:'Genau so zählst du jetzt beim Fluor.',
-  hints:['Wie viele Elektronen hätte das neutrale Atom?','2+ bedeutet: 2 Elektronen weniger als Protonen.','12 − 2.']},
- {type:'calc',title:'Alle Teilchen von F⁻',text:`Fluor kommt in Zahnpasta als ${T('ion','Ion')} ${NU_S(19,9,'F','-')} vor. ${OP('Berechne')} die Zahl der Protonen, Neutronen und Elektronen.`,
-  pre:()=>`<div class="fig" style="font-size:40px;text-align:center">${NU_S(19,9,'F','-')}</div>`,
-  data:()=>`${NU_FORM1()}${NU_FORM2()}`,
-  rows:[{pre:'Protonen:',ans:9,tol:0,u:'',w:80,traps:[[19,'19 ist A, die Zahl aller Nukleonen.'],[10,'10 sind die Neutronen. Protonen stehen unten.']]},
-        {pre:'Neutronen:',ans:10,tol:0,u:'',w:80,traps:[[28,'Subtrahieren, nicht addieren: N = A − Z.'],[19,'Ziehe die 9 Protonen von 19 ab.'],[9,'9 sind die Protonen.']]},
-        {pre:'Elektronen:',ans:10,tol:0,u:'',w:80,traps:[[8,'Ein negatives Ion hat ein Elektron mehr, nicht weniger.'],[9,'9 Elektronen hätte das neutrale Atom. Das Minus bedeutet ein Elektron mehr.']]}],
-  after:`9 Protonen, ${K('19-9=10')} Neutronen, ${K('9+1=10')} Elektronen.`,
-  wb:{w:['ion','protonenzahl','neutronenzahl'],s:['Das Ion hat … Elektronen, weil …']},
-  hints:['Protonen: untere Zahl. Neutronen: N = A − Z.','Das Minus heißt: ein Elektron mehr als Protonen.','9 Protonen, 19 − 9 Neutronen, 9 + 1 Elektronen.'],
-  twin:{type:'calc',title:'Zwilling: Schwefel',text:`${OP('Berechne')} Protonen, Neutronen und Elektronen von ${NU_S(32,16,'S','2-')}.`,
-   rows:[{pre:'Protonen:',ans:16,tol:0,u:'',w:80,traps:[[32,'32 ist A.']]},{pre:'Neutronen:',ans:16,tol:0,u:'',w:80,traps:[[48,'Subtrahieren, nicht addieren.']]},
-         {pre:'Elektronen:',ans:18,tol:0,u:'',w:80,traps:[[14,'2− heißt zwei Elektronen mehr.'],[16,'Das wäre neutral.']]}],
-   after:'16 Protonen, 16 Neutronen, 18 Elektronen.'}}
-]},
-/* ===== 5 Partneraufgabe ===== */
-{title:'Partneraufgabe: Calcium im Knochen',blatt:'2',tag:'Lernabschnitt 2 · zu zweit oder zu dritt',sub:'Zwei Proben im Team auswerten',badge:'🤝 Teamplayer',hour:H2,short:'Calcium',
- ichkann:['Ich kann im Team aus Teilchenzahlen die passende Kurzschreibweise bilden.','Ich kann im Team die Elektronen eines geladenen Atoms bestimmen und prüfen.'],
- partner:{rollen:{A:{name:'Labordaten',text:'Du hast die Messdaten der Proben und den Text des Museums.'},B:{name:'Nachschlagen',text:'Du hast den Ausschnitt aus dem Periodensystem und das Nuklid.'},C:{name:'Kontrolle',text:'Du hast die Regel und die Kontrollzeile.'}}},
- steps:[
- {type:'info',html:()=>person(`<p>Neuer Auftrag für die Ausstellung: Das Museum zeigt Calcium aus Knochen. Zwei Proben wurden im Labor untersucht. Die Daten kennt die Rolle Labordaten, das Periodensystem die Rolle Nachschlagen, die Regeln die Kontrolle. Das schafft ihr nur <b>gemeinsam</b>.</p>`)+
-   `<div class="merke"><b>So funktioniert die Partneraufgabe:</b> Erst löst jede Person ihren eigenen Teil. Dann zeigt dein Gerät einen <b>Teilcode</b>, den du deinem Team sagst. Mit den Codes aller im Team öffnet sich die gemeinsame Aufgabe (zu zweit übernimmt Nachschlagen die Karte der Kontrolle mit). Ihr besprecht sie und gebt alle das Ergebnis ein. Pro Aufgabe gibt es bis zu 10 ⭐, am Ende bis zu <b>15 ⭐ Teambonus</b> (−5 je Fehlversuch bei einem gemeinsamen Ergebnis).</div>`},
- {type:'team',title:'Zwei Proben, ein Element?',text:'Bestimmt gemeinsam die Nuklidschreibweise beider Proben und entscheidet, ob es Isotope sind.',
-  A:{info:()=>`<div class="mail"><div class="mh"><b>Labordaten</b></div><div class="mb"><p><b>Probe 1:</b> 20 Protonen, 20 Neutronen<br><b>Probe 2:</b> 20 Protonen, 24 Neutronen</p></div></div><p class="tip">Das Periodensystem hat die Rolle Nachschlagen, die Regel die Kontrolle.</p>`,
-     teil:{type:'calc',title:'Probe 2',text:`${OP('Berechne')} die Nukleonenzahl von Probe 2.`,
-       rows:[{pre:'A =',ans:44,tol:0,u:'',w:80,traps:[[4,'A ist die Summe, nicht die Differenz.'],[24,'Das sind nur die Neutronen.'],[20,'Das sind nur die Protonen.']]}]}},
-  B:{info:()=>`<p>Dein Ausschnitt aus dem Periodensystem:</p><table class="tb"><tr><th>Z</th><th>Symbol</th><th>Element</th></tr><tr><td class="n">18</td><td>Ar</td><td>Argon</td></tr><tr><td class="n">19</td><td>K</td><td>Kalium</td></tr><tr><td class="n">20</td><td>Ca</td><td>Calcium</td></tr><tr><td class="n">21</td><td>Sc</td><td>Scandium</td></tr></table><p class="tip">Die Daten der Proben kennt nur die Rolle Labordaten.</p>`,
-     teil:{type:'mcq',title:'Nachschlagen',q:'Welche Zahl braucht ihr, um im Ausschnitt das Element zu finden?',o:[
-       {t:'die Zahl der Protonen, also Z',ok:1,fb:'Genau. Z legt das Element fest.'},
-       {t:'die Zahl der Neutronen, also N',fb:'Neutronen legen das Element nicht fest.'},
-       {t:'die Zahl aller Teilchen, also A',fb:'A kann bei verschiedenen Elementen gleich sein.'},
-       {t:'die Zahl der Elektronen eines Ions',fb:'Die Elektronen ändern sich beim Ion. Das Element nicht.'}]}},
-  C:{info:()=>`<div class="merke"><b>Regel:</b> Zwei Atome sind Isotope, wenn ihre Protonenzahl gleich und ihre Neutronenzahl verschieden ist.<br><b>Kontrollstelle:</b> Schreibt beide Proben in der Nuklidschreibweise auf und vergleicht zuerst die untere Zahl.</div><p class="tip">Die Daten kennt die Rolle Labordaten, das Periodensystem die Rolle Nachschlagen.</p>`,
-     teil:{type:'mcq',title:'Festhalten',q:'Beide Proben haben unten dieselbe Zahl. Was haltet ihr fest?',o:[
-       {t:'Beide gehören zum selben Element.',ok:1,fb:'Genau. Gleiches Z heißt gleiches Element.'},
-       {t:'Beide haben gleich viele Neutronen.',fb:'Die Neutronen stehen nicht unten. Sie können verschieden sein.'},
-       {t:'Beide Proben sind gleich schwer.',fb:'Das sagt die obere Zahl, nicht die untere.'},
-       {t:'Beide sind verschiedene Elemente.',fb:'Gleiche untere Zahl bedeutet gleiches Element.'}]}},
-  gemeinsam:{type:'mcq',wechsel:'Text → Symbol',title:'Die Kärtchen für die Ausstellung',text:`${OP('Entscheide')} gemeinsam, welches Kärtchen für beide Proben stimmt.`,
-    q:'Welches Kärtchen kommt in die Vitrine?',o:[
-     {t:`${K('{}^{40}_{20}\\text{Ca}')} und ${K('{}^{44}_{20}\\text{Ca}')}: Isotope, gleiches Z`,ok:1,fb:'Genau. Z = 20 ist Calcium, A ist 40 und 44. Gleiches Z, verschiedenes N: Isotope.'},
-     {t:`${K('{}^{40}_{20}\\text{Ca}')} und ${K('{}^{44}_{20}\\text{Ca}')}: zwei Elemente, anderes A`,fb:'Ein anderes A macht kein anderes Element. Das Element hängt an Z, und Z ist bei beiden 20.'},
-     {t:`${K('{}^{20}_{20}\\text{Ca}')} und ${K('{}^{24}_{20}\\text{Ca}')}: Isotope, gleiches Z`,fb:'Oben steht A, also Protonen plus Neutronen: 40 und 44, nicht nur die Neutronen.'},
-     {t:`${K('{}^{40}_{20}\\text{K}')} und ${K('{}^{44}_{20}\\text{K}')}: Isotope, gleiches Z`,fb:'Im Ausschnitt gehört Z = 20 zu Calcium. Kalium hat Z = 19.'}],
-    einfach:{text:`${OP('Entscheide')} gemeinsam. Labordaten nennt die Teilchen, Nachschlagen das Element, Kontrolle die Regel.`}},
-  hints:['Labordaten nennt die Teilchen, Nachschlagen das Symbol zu Z = 20, Kontrolle die Regel für Isotope.','A = Protonen + Neutronen: 40 und 44. Unten steht bei beiden 20.','Z = 20 ist Calcium. Gleiches Z, verschiedenes N: Isotope.']},
- {type:'team',title:'Calcium als Ion',text:'Im Knochen liegt Calcium geladen vor. Bestimmt gemeinsam alle Teilchen und prüft die Ladung.',
-  A:{info:()=>`<div class="mail"><div class="mh"><b>Text des Museums</b></div><div class="mb"><p>„Im Knochen liegt Calcium nicht als neutrales Atom vor. Jedes Calciumatom hat dort <b>zwei Elektronen abgegeben</b>.“</p></div></div><p class="tip">Das Nuklid kennt die Rolle Nachschlagen, die Kontrollzeile die Kontrolle.</p>`,
-     teil:{type:'calc',title:'Die Ladung',text:`${OP('Bestimme')} die Ladungszahl des Teilchens mit Vorzeichen (zum Beispiel +1 oder −1).`,
-       rows:[{pre:'Ladungszahl:',ans:2,tol:0,u:'',w:80,traps:[[-2,'Elektronen sind negativ. Gibt das Atom zwei ab, bleibt positive Ladung übrig: +2.'],[0,'Ohne die zwei Elektronen gleichen sich die Ladungen nicht mehr aus.']]}]}},
-  B:{info:()=>`<p>Euer Nuklid aus dem Knochen:</p><div class="fig" style="font-size:34px;text-align:center">${NU_S(44,20,'Ca')}</div><p class="tip">Was mit den Elektronen passiert ist, steht im Text des Museums bei der Rolle Labordaten.</p>`,
-     teil:{type:'calc',title:'Neutronen',text:`${OP('Berechne')} die Zahl der Neutronen des Nuklids.`,
-       rows:[{pre:'N =',ans:24,tol:0,u:'',w:80,traps:[[64,'Subtrahieren, nicht addieren.'],[44,'44 ist A.'],[20,'20 ist Z.']]}]}},
-  C:{info:()=>`<div class="merke"><b>Kontrollzeile:</b> Ladung = Protonen − Elektronen. Passt das Ergebnis nicht zum Text des Museums, habt ihr falsch gezählt.</div><p class="tip">Den Text kennt die Rolle Labordaten, das Nuklid die Rolle Nachschlagen.</p>`,
-     teil:{type:'mcq',title:'Der Kern bleibt',q:'Warum ändern sich Protonen und Neutronen nicht, wenn das Atom Elektronen abgibt?',o:[
-       {t:'Die Elektronen sitzen in der Hülle, nicht im Kern.',ok:1,fb:'Genau. Ein Ion entsteht in der Hülle. Der Kern bleibt, wie er ist.'},
-       {t:'Weil Neutronen die fehlenden Elektronen ersetzen.',fb:'Neutronen sitzen im Kern und sind ungeladen. Sie ersetzen keine Elektronen.'},
-       {t:'Weil Protonen mit den Elektronen weggehen.',fb:'Dann wäre es kein Calcium mehr. Die 20 Protonen bleiben.'},
-       {t:'Weil der Kern selbst keine Ladung hat.',fb:'Der Kern ist positiv. Er bleibt aber beim Ion unverändert.'}]}},
-  gemeinsam:{type:'calc',title:'Alle Teilchen des Calcium-Ions',text:`${OP('Berechne')} gemeinsam die Teilchen des Calcium-Ions aus dem Knochen und prüft mit der Kontrollzeile.`,
-    rows:[{pre:'Protonen:',ans:20,tol:0,u:'',w:80,traps:[[44,'44 ist A.'],[24,'24 sind die Neutronen.']]},
-          {pre:'Neutronen:',ans:24,tol:0,u:'',w:80,traps:[[44,'Ziehe die Protonen von A ab.'],[64,'Subtrahieren, nicht addieren.']]},
-          {pre:'Elektronen:',ans:18,tol:0,u:'',w:80,traps:[[22,'Abgegeben heißt weniger Elektronen: 20 − 2.'],[20,'20 hätte das neutrale Atom.']]},
-          {pre:'Kontrolle: Ladung =',ans:2,tol:0,u:'',w:80,traps:[[-2,'Protonen minus Elektronen: 20 − 18 = +2.'],[0,'Das wäre das neutrale Atom.']]}],
-    after:`${K('{}^{44}_{20}\\text{Ca}^{2+}')}: 20 Protonen, 24 Neutronen, 18 Elektronen. Kontrolle: ${K('20-18=+2')}.`,
-    einfach:{text:`${OP('Berechne')} gemeinsam: Protonen und Neutronen aus dem Nuklid, Elektronen aus dem Text, dann die Kontrolle.`}},
-  hints:['Labordaten nennt die abgegebenen Elektronen, Nachschlagen das Nuklid, Kontrolle die Kontrollzeile.','Der Kern bleibt: 20 Protonen, 24 Neutronen. Zwei Elektronen weniger als 20.','20 − 2 = 18 Elektronen, Kontrolle 20 − 18.']}
-]},
-/* ===== 6 Gegner 2 ===== */
-{title:'Gegner 2: Das Museumslabor',tag:'Aufgabenblock 2',sub:'Isotope und Ionen prüfen',badge:'🧪 Laborprofi',hour:H2,short:'Labor',rankUp:'Designer',
- boss:{name:'Herr Okafor',role:'Museumslabor: „Ich glaube nur, was sauber gezählt ist.“',ava:'🧪',bar:'Skepsis',win:'Herr Okafor ist überzeugt!'},steps:[
- {type:'info',html:()=>person(`<p>Für die Vitrine zum Kochsalz brauche ich verlässliche Angaben zu Chlor. Drei Aufgaben. Zeigt mir, dass ihr sauber zählt.</p>`,NU_BOSS2)+
-   `<div class="merke"><b>Gegner 2:</b> Drei Aufgaben, du wählst die Reihenfolge. Bis zu 15 ⭐ pro Aufgabe, Hilfen sind frei. Der 🔁 Rückblick zeigt dir die passende Aufgabe aus Level 3. Daten unter „📂 Gegebene Werte“.</div>`},
- {type:'calc',title:'Zwei Sorten Chlor',text:`Im Kochsalz kommen ${NU_S(35,17,'Cl')} und ${NU_S(37,17,'Cl')} vor. ${OP('Berechne')} die Neutronenzahl beider Isotope und die Zahl der Elektronen eines neutralen Chloratoms.`,
-  data:()=>NU_FORM1(),
-  rows:[{pre:`${NU_S(35,17,'Cl')}: ${K('N=')}`,ans:18,tol:0,u:'',w:80,traps:[[52,'Subtrahieren, nicht addieren.'],[35,'35 ist A.'],[17,'17 ist Z.']]},
-        {pre:`${NU_S(37,17,'Cl')}: ${K('N=')}`,ans:20,tol:0,u:'',w:80,traps:[[54,'Subtrahieren, nicht addieren.'],[18,'Das ist Chlor-35. Hier ist A = 37.'],[37,'37 ist A.']]},
-        {pre:'Elektronen (neutral):',ans:17,tol:0,u:'',w:80,traps:[[18,'Das sind die Neutronen von Chlor-35. Neutral heißt: so viele Elektronen wie Protonen.'],[20,'Elektronen hängen nicht an den Neutronen.'],[35,'35 ist A.']]}],
-  after:`Chlor-35: 18 Neutronen, Chlor-37: 20 Neutronen. Beide neutral mit 17 Elektronen.`,
-  einfach:{text:`${OP('Berechne')} für beide Chlor-Sorten die Neutronen mit N = A − Z. Wie viele Elektronen hat ein neutrales Chloratom?`},
-  hints:['Beide haben Z = 17.','N = A − Z für jede Sorte. Neutral: Elektronen = Protonen.','35 − 17, 37 − 17 und 17.'],recap:[4,4],
-  twin:{type:'calc',title:'Zwilling: Brom',text:`${OP('Berechne')} die Neutronenzahl von ${NU_S(79,35,'Br')} und ${NU_S(81,35,'Br')} und die Elektronen eines neutralen Bromatoms.`,
-   rows:[{pre:'Br-79: N =',ans:44,tol:0,u:'',w:80,traps:[[114,'Subtrahieren.']]},{pre:'Br-81: N =',ans:46,tol:0,u:'',w:80,traps:[[44,'Das ist Br-79.']]},{pre:'Elektronen:',ans:35,tol:0,u:'',w:80,traps:[[44,'Elektronen = Protonen.']]}],
-   after:'Br-79: 44, Br-81: 46 Neutronen, 35 Elektronen.'}},
- {type:'mcq',title:'Chemisch fast gleich',q:'Herr Okafor: „Im Salzstreuer reagieren Chlor-35 und Chlor-37 fast genau gleich. Warum?“',o:[
-   {t:'Beide haben 17 Elektronen in der Hülle.',ok:1,fb:'Genau. Die Chemie hängt an der Elektronenhülle. Die ist bei Isotopen gleich.'},
-   {t:'Beide haben gleich viele Neutronen im Kern.',fb:'Gerade die Neutronen sind verschieden: 18 und 20.'},
-   {t:'Beide haben dieselbe Nukleonenzahl A.',fb:'A ist 35 und 37, also verschieden.'},
-   {t:'Neutronen bestimmen allein die Chemie.',fb:'Neutronen sitzen im Kern und sind ungeladen. Die Chemie läuft über die Elektronen.'}],
-  einfach:{q:'Chlor-35 und Chlor-37 verhalten sich chemisch fast gleich. Warum?'},
-  hints:['Was ist bei Isotopen gleich, was verschieden?','Gleich sind die Protonen und deshalb im neutralen Atom auch die Elektronen.','Chemische Reaktionen laufen über die Hülle.'],recap:[4,1]},
- {type:'fehlersuche',blatt:'G2',title:'Noahs Kärtchen für Chlorid',wer:'Noah',text:`Im Kochsalz liegt Chlor als ${T('ion','Ion')} ${NU_S(37,17,'Cl','-')} vor. Noah schreibt das Kärtchen für die Vitrine. ${OP('Finde')} den Fehler.`,
-  zeilen:[`${K('Z=17')}, also 17 Protonen.`,`${K('N=37-17=20')} Neutronen.`,`Das Ion ist negativ, also fehlt ein Elektron: ${K('17-1=16')} Elektronen.`,`Kontrolle: ${K('17+20=37')} Nukleonen im Kern.`],
-  falsch:2,warum:'Ein negatives Ion hat ein Elektron mehr als Protonen, nicht weniger: 17 + 1 = 18 Elektronen.',
-  fb:{0:'Z = 17 steht unten und gibt die Protonen an.',1:'N = A − Z = 37 − 17 = 20 stimmt.',3:'17 + 20 = 37 stimmt. Der Kern ändert sich beim Ion nicht.'},
-  korr:{q:'Wie viele Elektronen hat das Ion richtig?',o:[
-   {t:'18 Elektronen, eins mehr als Protonen',ok:1,fb:'Genau. Das Minus bedeutet ein zusätzliches Elektron.'},
-   {t:'16 Elektronen, eins weniger als Protonen',fb:'Das wäre ein positives Ion.'},
-   {t:'17 Elektronen, so viele wie Protonen',fb:'Das wäre das neutrale Atom ohne Ladung.'},
-   {t:'20 Elektronen, so viele wie Neutronen',fb:'Elektronen hängen nicht an den Neutronen.'}]},
-  hints:['Prüfe jede Zeile einzeln. Die Kernzahlen kannst du mit N = A − Z nachrechnen.','Was bedeutet das Minus am Symbol?','Negativ heißt: mehr Elektronen als Protonen.'],recap:[4,3]},
- {type:'mcq',bonus:1,art:'transfer',title:'Transfer: Leuchtfarbe mit Tritium',text:`Manche Uhrzeiger leuchten mit einem Stoff, der ${NU_S(3,1,'H')} (Tritium) enthält.`,
-  q:'Was stimmt für Tritium?',o:[
-   {t:'Wasserstoff mit 2 Neutronen',ok:1,fb:'Genau. Z = 1 bleibt Wasserstoff. N = 3 − 1 = 2.'},
-   {t:'Helium, weil es 3 Teilchen hat',fb:'Helium braucht 2 Protonen. Tritium hat nur 1.'},
-   {t:'Wasserstoff mit 3 Neutronen',fb:'3 ist A. Ziehe das Proton ab: 2 Neutronen.'},
-   {t:'kein Element, nur ein Nuklid',fb:'Jedes Nuklid gehört zu einem Element. Z = 1 ist Wasserstoff.'}],
-  hints:['Welches Element hat Z = 1?','N = A − Z.','3 − 1 = 2.']}
-]},
-/* ===== 7 Finale ===== */
-{title:'Finale: Die Erklärgrafik',tag:'Handlungsprodukt',sub:'Scribble „Ein Element, zwei Isotope“',badge:'🏁 Grafikprofi',hour:H2,short:'Erklärgrafik',final:true,rankUp:'Art Director',
- boss:{name:'Das Grafikteam',role:'Noah, Lea und das ganze Team warten auf euer Scribble',ava:'🖍️',bar:'Offene Fragen',win:'Euer Scribble geht in die Reinzeichnung für das Museum!'},steps:[
- {type:'info',html:()=>person(`<p>Gleich ist Teamsitzung, ${nm()}! Jetzt baut ihr aus euren Ergebnissen das <b>Scribble der Erklärgrafik</b>. Jeder fertige Abschnitt beantwortet eine offene Frage im Team.</p>`)},
- {type:'cloze',title:'Abschnitt 1: Zahlen und Legende',text:`${OP('Vervollständige')} die Erklärgrafik für ${NU_S(235,92,'U')} und ${NU_S(238,92,'U')}.`,parts:[
-   ['<b>Legende:</b> Die obere Zahl ist die ',['Masse in Gramm','Nukleonenzahl A','Neutronenzahl N'],1,'.<br>'],
-   ['<b>U-235:</b> 92 Protonen, ',['143','235','92'],0,' Neutronen, '],
-   ['',['0','143','92'],2,' Elektronen.<br>'],
-   ['<b>U-238:</b> 92 Protonen, ',['238','146','143'],1,' Neutronen.<br>'],
-   ['Beide sind ',['verschiedene Elemente','Isotope von Uran','Ionen von Uran'],1,'.']],
-  hints:['Die obere Zahl zählt alle Teilchen im Kern.','N = A − Z. Ein neutrales Atom hat so viele Elektronen wie Protonen.','235 − 92 = 143 und 238 − 92 = 146. Gleiches Z: Isotope.']},
- {type:'vote',id:'m1',phase:'nach',title:'Abstimmung nachher',q:'„U-235 und U-238 sind zwei verschiedene Elemente, weil ihre Zahlen verschieden sind.“ Stimmt das?',ok:1,
-  fix:'Beide haben 92 Protonen und sind deshalb Uran. Sie unterscheiden sich nur in der Zahl der Neutronen: 143 und 146. U-235 und U-238 sind Isotope. Lea und Noah haben beide recht.'},
- {type:'write',title:'Abschnitt 2: Antwort an Lea und Noah',text:`${OP('Formuliere')} in einem eigenen Satz für die Erklärgrafik, wer im Streit recht hat und warum.`,save:'antwort',min:25,
-  keys:['beide','recht','92','proton','neutron','isotop','gleich','uran','element','z'],
-  starters:['Beide haben recht, weil','U-235 und U-238 sind','Gleich ist bei beiden'],
-  wb:{w:['isotop','protonenzahl','neutronenzahl'],s:['Beide haben recht, weil …','Verschieden ist nur …']},
-  placeholder:'z. B.: Beide haben recht, weil …',example:'Beide haben recht: U-235 und U-238 haben 92 Protonen und sind deshalb Uran, sie sind Isotope mit 143 und 146 Neutronen.',
-  okfb:'Eine klare Antwort. Sie steht jetzt in eurer Erklärgrafik.',missfb:'Eine gute Antwort nennt, was bei beiden gleich ist (Protonen, Element) und was sich unterscheidet (Neutronen). Möchtest du deinen Satz ergänzen?',
-  hints:['Was steht auf beiden Büchern?','Gleich ist Z, verschieden ist N.','Satzanfang: „Beide haben recht, weil …“']},
- {type:'selfcheck',title:'Euer Scribble',text:'Hier ist euer fertiges Scribble. Prüfe es mit der Checkliste.',doc:NU_doc,copy:NU_docText,checkTitle:'Endkontrolle',
-  items:['beide Kerne in Nuklidschreibweise','Protonen, Neutronen und Elektronen für beide','Legende: A oben, Z unten, X Elementsymbol','Hinweis, dass A keine Masse ist','was gleich ist und was verschieden ist','eigene Antwort an Lea und Noah'],
-  okfb:'Alles drin! Tippe auf „Gegner besiegen“ und präsentiere euer Scribble.',
-  hints:['Gehe das Scribble Zeile für Zeile durch.','Jeder Punkt der Checkliste entspricht einem Teil der Grafik.','Hake erst ab, wenn du den Teil wirklich gefunden hast.']}
-]},
-/* ===== 8 Quiz ===== */
-{title:'Abschlussquiz',tag:'Quiz',sub:'Fachbegriffe im Kahoot-Stil',badge:'🎯 Begriffsprofi',num:'🎯',hour:H2,steps:[]}
+/* ===== 4 Quiz ===== */
+{title:'Abschlussquiz',tag:'Quiz',sub:'Begriffe und Anwendungen',badge:'🎯 Quiz',num:'🎯',hour:H1,steps:[]}
 ];
 const QUIZ=[
- {q:'Die Protonenzahl Z legt fest, …',o:[{t:'welches Element es ist',ok:1},{t:'wie schwer der Kern in Gramm ist'},{t:'wie viele Neutronen es gibt'},{t:'ob das Atom geladen ist'}],why:'Jedes Element hat seine eigene Protonenzahl, Uran zum Beispiel Z = 92.'},
- {q:'Isotope eines Elements haben …',o:[{t:'gleiches Z, anderes N',ok:1},{t:'gleiches N, anderes Z'},{t:'gleiches A, anderes Z'},{t:'eine andere Hülle'}],why:'Isotope haben dieselbe Protonenzahl und verschieden viele Neutronen.'},
- {q:'Die Neutronenzahl berechnest du mit …',o:[{t:K('N=A-Z'),ok:1},{t:K('N=A+Z')},{t:K('N=Z-A')},{t:K('N=A\\cdot Z')}],why:'A zählt alle Nukleonen. Ohne die Protonen bleiben die Neutronen.'},
- {q:'Ein negatives Ion hat …',o:[{t:'mehr Elektronen als Protonen',ok:1},{t:'weniger Elektronen als Protonen'},{t:'mehr Neutronen als Protonen'},{t:'keine Elektronen mehr'}],why:'Zusätzliche Elektronen machen das Teilchen negativ.'},
- {transfer:1,q:'Medizin: Iod-127 und Iod-131 (Z = 53) unterscheiden sich in …',o:[{t:'4 Neutronen',ok:1},{t:'4 Protonen'},{t:'4 Elektronen'},{t:'4 Gramm Masse'}],why:'Gleiches Z, also Isotope: 131 − 127 = 4 Neutronen mehr.'},
- {transfer:1,q:'Restaurierung: Bleiweiß enthält Pb-206 und Pb-208 (Z = 82). Was gilt?',o:[{t:'Isotope, 2 Neutronen Unterschied',ok:1},{t:'zwei Elemente, 2 Protonen mehr'},{t:'dasselbe Nuklid, andere Masse'},{t:'Ionen mit 2 Elektronen mehr'}],why:'Gleiches Z = 82 heißt, beide sind Blei. 208 − 206 = 2 Neutronen Unterschied.'}
+ {q:'Was legt fest, zu welchem Element ein Atom gehört?',o:[{t:'die Protonenzahl Z',ok:1},{t:'die Nukleonenzahl A'},{t:'die Neutronenzahl N'},{t:'die Masse in Gramm'}],why:'Nur Z bestimmt das Element. Kohlenstoff hat immer Z = 6.'},
+ {q:`Wie viele Neutronen hat ${NU_S(14,6,'C')}?`,o:[{t:'8',ok:1},{t:'14'},{t:'6'},{t:'20'}],why:'N = A − Z = 14 − 6 = 8.'},
+ {q:'Isotope eines Elements haben …',o:[{t:'gleiches Z, anderes N',ok:1},{t:'gleiches N, anderes Z'},{t:'gleiches A, anderes Z'},{t:'gleiches A und Z'}],why:'Isotope: gleiche Protonenzahl, verschieden viele Neutronen.'},
+ {q:`Wie viele Elektronen hat ein Ion ${NU_S(24,12,'Mg','2+')}?`,o:[{t:'10',ok:1},{t:'12'},{t:'14'},{t:'24'}],why:'12 Protonen, zwei Elektronen abgegeben: 12 − 2 = 10.'},
+ {transfer:1,q:'Im Roman „Der Marsianer“ heizt Plutonium-238 den Rover. Plutonium-239 ist Material für Kernwaffen. Beide haben Z = 94. Was unterscheidet die Kerne?',o:[{t:'ein Neutron',ok:1},{t:'ein Proton'},{t:'ein Elektron'},{t:'nichts'}],why:'Pu-238: N = 144, Pu-239: N = 145. Gleiches Z, also Isotope von Plutonium.'},
+ {transfer:1,q:'Ötzi lebte vor etwa 5 300 Jahren. Forscher bestimmten sein Alter mit C-14. Wie kam C-14 in seinen Körper?',o:[{t:'über die Nahrung',ok:1},{t:'nur über die Haut'},{t:'erst nach dem Fund'},{t:'gar nicht'}],why:'Pflanzen bauen C-14 wie C-12 ein, weil beide dieselbe Hülle haben. Über die Nahrung gelangt es in Menschen und Tiere.'}
 ];
 /* ==== INHALT ENDE ==== */
 
-CONFIG.ueben=[{"level": 2, "aufgaben": "Aufgabe a und b", "text": "Z und A am Symbol deuten, Neutronenzahl berechnen"}, {"level": 4, "aufgaben": "Aufgabe c bis f", "text": "Teilchen eines Ions bestimmen, Isotope erkennen, KI-Antwort prüfen"}];
+CONFIG.ueben=[{"level": 1, "aufgaben": "Aufgabe 1 a, b und d", "text": "Nuklidschreibweise lesen, Teilchen zählen, Isotope erkennen"}, {"level": 2, "aufgaben": "Aufgabe 2 a und b", "text": "Li⁺ im Handy-Akku"}, {"level": 3, "aufgaben": "Aufgabe 1 c und e–i, Aufgabe 3", "text": "Faktencheck Klima, KI-Check, Plutonium im Marsianer"}];
+CONFIG.freigabe={"url": "../freigabe.json", "etappe": 5};
+CONFIG.ansicht="ruhig";
 CONFIG.codeHash="1141535e2aedaa71c97fb7c7dbcbba25deae87e3978a4fe51841eb5c4210a191";delete CONFIG.code;
 start();
 </script>
